@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三国魏晋 · 196—316年</title>
+<title>三国魏晋 · 195—316年</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbfaf8;color:#142c44;font:16px/1.5 "Times New Roman",SimSun,serif}
 header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2%}
@@ -46,55 +46,72 @@ footer i.point{margin-right:7px}
 .mark{background:#cf3526;opacity:.85}
 @media print{.scale{position:relative}}
 </style>
-<header><h1>三国魏晋　<small>公元 196—316 年</small></h1>
+<header><h1>三国魏晋　<small>公元 195—316 年</small></h1>
 <button id="marks" aria-pressed="true">208 赤壁之战</button><button id="jing" aria-pressed="false">219 襄樊·渡江</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">按原表纪年 · 悬停查看年份</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">传统纪年 · 悬停查看年份</span></footer>
 <script>
 // 名称、起年、止年（单年事件留空）、类型、可选说明
-const groups=[['曹魏 · 司马晋', [
-['挟天子以令诸侯',196,null,'period'],
-['官渡之战',200,null,'period'],
-['定河北·收匈奴·灭乌桓',200,207,'period','按原图合列，207 年曹操北征乌桓'],
-['魏国',220,265,'state'],
+const groups=[['曹魏 · 司马晋',[
+['曹魏',220,265,'state'],
+['西晋',265,316,'state'],
 ['文帝曹丕',220,226],
 ['明帝曹叡',226,239],
 ['邵陵厉公曹芳',239,254],
-['高平陵事变',249,null,'period'],
 ['高贵乡公曹髦',254,260],
-['司马昭弑君',260,null,'period','曹髦讨司马昭，死于成济之手'],
-['元帝曹奂',260,266],
-['西晋',265,316,'state'],
-['武帝司马炎',266,290],
+['元帝曹奂',260,265],
+['武帝司马炎',265,290],
+['惠帝司马衷',290,306,'','301年短暂被废，旋即复位'],
+['怀帝司马炽',306,313,'','311年被俘，313年遇害'],
+['愍帝司马邺',313,316],
+['奉迎献帝·兴屯田',196,null,'period'],
+['官渡之战',200,null,'period'],
+['平河北·破乌桓',201,207,'period','官渡战后至白狼山之战，分阶段平定袁氏势力'],
+['潼关之战',211,null,'period'],
+['平张鲁',215,null,'period'],
+['曹丕代汉',220,null,'period'],
+['高平陵之变',249,null,'period'],
+['淮南三叛',251,258,'period','王凌、毌丘俭与文钦、诸葛诞先后起兵，分三次发生'],
+['曹髦讨司马昭被弑',260,null,'period','贾充率军阻击，成济刺杀曹髦'],
+['司马炎代魏',265,null,'period','泰始元年十二月，换算公历为266年初'],
+['晋灭吴·统一',280,null,'period','279年大举伐吴，次年孙皓降晋'],
 ['太康之治',280,289,'period'],
-['惠帝司马衷',290,307],
-['元康之治·南风干政',291,299,'period'],
-['八王之乱',300,306,'period','全程为291—306年，条形依原图突出300年后阶段'],
-['怀帝司马炽',307,313],
-['愍帝司马邺',313,316]
+['贾后专政',291,300,'period'],
+['八王之乱',291,306,'period','291年初起，300年后再度激化'],
+['刘渊建汉·李雄称王',304,null,'period','李雄称成都王，306年称帝'],
+['永嘉之乱·洛阳陷落',311,null,'period','晋怀帝被俘'],
+['长安陷落·西晋亡',316,null,'period']
 ]],['蜀汉',[
-['益州之战',212,214,'period'],
-['汉中之战',217,219,'period'],
-['襄樊之战',219,null,'period'],
-['蜀国',221,264,'state'],
+['蜀汉',221,263,'state'],
 ['昭烈帝刘备',221,223],
-['夷陵之战',221,222,'period','刘备东征败退白帝城，孙吴守住荆州'],
-['白帝托孤',223,null,'period'],
 ['后主刘禅',223,263],
-['七擒孟获',225,null,'period'],
-['北伐争夺关陇',228,234,'period'],
-['姜维北伐',238,262,'period'],
-['邓艾奇袭灭蜀',264,null,'period']
+['三顾茅庐·隆中对',207,null,'period'],
+['益州之战',212,214,'period','211年刘备入蜀，次年与刘璋决裂'],
+['汉中之战',217,219,'period'],
+['称汉中王·襄樊之战·失荆州',219,null,'period','刘备称汉中王，关羽围樊城，吕蒙袭取荆州，关羽败亡'],
+['夷陵之战',221,222,'period'],
+['白帝托孤·吴蜀复盟',223,null,'period','刘备托孤，刘禅继位，邓芝使吴'],
+['诸葛亮南征',225,null,'period','七擒孟获见裴松之注引《汉晋春秋》'],
+['诸葛亮北伐',228,234,'period','历次北伐，234年诸葛亮卒于五丈原'],
+['五丈原·诸葛亮卒',234,null,'period'],
+['姜维历次北伐',238,262,'period','按广义起点，含随蒋琬驻汉中后多次率偏军西进，并非持续作战'],
+['魏灭蜀·刘禅降',263,null,'period','钟会攻剑阁，邓艾偷渡阴平、破绵竹，刘禅降魏']
 ]],['孙吴',[
-['三伐黄祖',203,208,'period'],
-['白衣渡江',219,null,'period'],
-['脱离曹魏',222,null,'period'],
-['石亭之战',228,null,'period'],
-['吴国',229,280,'state'],
+['孙吴',229,280,'state','按孙权称帝起算，222年已改元黄武'],
 ['大帝孙权',229,252],
 ['会稽王孙亮',252,258],
 ['景帝孙休',258,264],
-['末帝孙皓',264,280]
+['末帝孙皓',264,280],
+['孙策平江东',195,200,'period'],
+['孙策遇刺·孙权继位',200,null,'period'],
+['三伐黄祖',203,208,'period'],
+['湘水划界·合肥之战',215,null,'period','孙刘划分荆州，同年孙权攻合肥，在逍遥津遇险'],
+['白衣渡江',219,null,'period'],
+['脱离曹魏·改元黄武',222,null,'period'],
+['石亭之战',228,null,'period'],
+['二宫之争',242,250,'period','孙和、孙霸争储，最终孙和被废、孙霸赐死，孙亮被立'],
+['孙綝废亮·孙休诛綝',258,null,'period','孙綝废孙亮，拥立孙休，同年孙休诛孙綝'],
+['晋灭吴之战',279,280,'period']
 ]]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
 let zoom=1,show=true,jing=false;
@@ -104,7 +121,7 @@ function item(parent,cls,x,y,w,text){
  if(text)el.textContent=text;parent.append(el);return el;
 }
 function render(){
- const width=Math.max(720,view.clientWidth)*zoom,scale=(width-66)/120,x=year=>33+(year-196)*scale;
+ const width=Math.max(720,view.clientWidth)*zoom,scale=(width-66)/121,x=year=>33+(year-195)*scale;
  plot.replaceChildren();plot.style.width=width+'px';
  const pins=[];
  if(show)pins.push([208,'赤壁之战']);
@@ -128,7 +145,7 @@ function render(){
  for(const [group,rows] of groups){
  if(top>h+8)item(plot,'sep',0,top-6,width);
  item(plot,'group',9,top,null,group);
- const data=rows.filter(row=>!jing||!['襄樊之战','白衣渡江'].includes(row[0])).map(([name,start,end,type='',note])=>{
+ const data=rows.filter(row=>!jing||row[0]!=='白衣渡江').map(row=>jing&&row[0].startsWith('称汉中王')?['称汉中王·失荆州',...row.slice(1)]:row).map(([name,start,end,type='',note])=>{
  const left=end?x(start):x(start)-6,w=end?x(end)-left:12;
  const bar=item(plot,'bar '+(!end?'point':type||'reign'),left,0,w);
  const tip=(end?start+'—'+end:start)+'年 · '+name+(note?'　'+note:'');
@@ -140,11 +157,15 @@ function render(){
  const up=[],down=[];let preferUp=true;
  const clamp=(l,t)=>Math.max(4,Math.min(width-t-4,l));
  for(const d of data.filter(d=>!d.type&&!d.inside)){
- const l=clamp(d.mid-d.tw/2,d.tw);
+ let l=clamp(d.mid-d.tw/2,d.tw);
  const track=preferUp?up:down;
  const other=track===up?down:up;
  let i=0;
- while((up[i]??-1)>l&&(down[i]??-1)>l)i++;
+ while((up[i]??-1)>l&&(down[i]??-1)>l){
+ const shift=Math.min(up[i],down[i]);
+ if(shift+d.tw<=width-4&&shift<=d.mid-4){l=shift;break}
+ i++;
+ }
  const side=(track[i]??-1)<=l?track:other;
  preferUp=side===down;side[i]=l+d.tw+8;
  d.offset=(side===up?-1:1)*(i+1);
