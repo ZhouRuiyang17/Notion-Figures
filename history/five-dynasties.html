@@ -66,17 +66,16 @@ header{padding:7px 1%}
 <header><h1>五代十国　<small>公元 884—979 年</small></h1>
 <select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">君主选录 · 悬停或点按查看纪年</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">传统纪年 · 君主选录 · 悬停查看详情</span></footer>
 <script>
 // 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
 const regions=[
-["塞外民族",[[["契丹",916,947,[]],["辽（续）",947,960,[]]]],[["阿保机建契丹",916],["辽入汴梁·后晋亡",947]]],
-["中原的五代与二国",[[["后梁",907,923,[]],["后唐",923,936,[]],["后晋",936,947,[]],["后汉",947,951,[]],["后周",951,960,[]]],[["北汉",951,979,[]]],[["南平",924,963,[]]]],[["梁晋争霸",884,923],["契丹扶持北汉",951]]],
-["川地两蜀",[[["前蜀",907,925,[]],["后蜀",934,965,[]]]],[["孟知祥任节度使",925,934],["周取关陇",955,null]]],
-["江南五国",[[["吴越",907,978,[["钱镠",907,932],["钱弘俶",948,978]]]],[["吴",902,937,[]],["南唐",937,975,[]]],[["闽",909,945,[]]],[["楚",907,951,[]]]],[["徐温掌权",907,927],["徐知诰（李昪）",927,943],["持续内乱",933,945],["军阀割据",951,971]]],
-["两广南汉",[[["南汉",917,971,[]]]],[]]
-];
-const pins=[[925,"后唐灭前蜀"],[958,"周攻陷淮南"]];
+["契丹与辽",[[["契丹／辽（续）",916,979,[["耶律阿保机",916,926],["耶律德光",927,947],["辽穆宗",951,969],["辽景宗（续）",969,979]]]]],[["阿保机称帝",916],["灭渤海",926],["契丹入汴·改号辽",947]]],
+["中原五代、宋初与荆晋",[[["后梁",907,923,[["朱温",907,912],["朱友贞",913,923]]],["后唐",923,936,[["李存勖",923,926],["李嗣源",926,933]]],["后晋",936,947,[["石敬瑭",936,942],["石重贵",942,947]]],["后汉",947,950,[["刘知远",947,948],["刘承祐",948,950]]],["后周",951,960,[["郭威",951,954],["柴荣",954,959]]],["北宋（续）",960,979,[["赵匡胤",960,976],["赵光义（续）",976,979]]]],[["北汉",951,979,[["刘钧",954,968],["刘继元",968,979]]]],[["南平",924,963,[["高从诲",928,948],["高保融",948,960]]]]],[["朱温与李克用决裂",884],["梁晋争霸",907,923],["朱温代唐",907],["后唐灭梁",923],["兴教门之变·明宗即位",926],["契丹灭晋·刘知远建汉",947],["郭威建周·刘崇建北汉",951],["高平之战",954],["柴荣北伐",959],["宋平荆湖",963]]],
+["川地两蜀",[[["前蜀",907,925,[["王建",907,918],["王衍",918,925]]],["后蜀",934,965,[["孟昶",934,965]]]]],[["孟知祥主蜀",926,934],["后周取秦凤等州",955],["宋灭后蜀",965]]],
+["江南诸国",[[["吴越",907,978,[["钱镠",907,932],["钱弘俶",948,978]]]],[["吴",902,937,[["杨隆演",908,920],["杨溥",920,937]]],["南唐",937,975,[["李昪",937,943],["李璟",943,961],["李煜",961,975]]]],[["闽",909,945,[["王审知",909,925]]]],[["楚",907,951,[["马殷",907,930],["马希范",932,947]]]]],[["徐温掌权",907,927],["徐知诰掌吴",927,937],["李昪代吴建南唐",937],["南唐灭闽",945],["南唐灭楚",951],["楚亡后湖南割据",951,963],["后周攻南唐",955,958],["宋灭南唐",975],["吴越纳土",978]]],
+["两广南汉",[[["南汉",917,971,[["刘龑",917,942],["刘晟",943,958],["刘鋹",958,971]]]]],[["宋灭南汉",971]]]];
+const pins=[[925,"后唐灭前蜀"],[936,"后晋立·割燕云"],[958,"后周尽取淮南"],[960,"陈桥兵变"],[979,"宋灭北汉"]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
 let zoom=1,show=true,offsets={},axisHeight;
 function add(parent,cls,x,y,w,text){
@@ -85,7 +84,7 @@ function add(parent,cls,x,y,w,text){
  if(text!=null)el.textContent=text;parent.append(el);return el;
 }
 // 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
-const exceptions={'武帝刘裕':'北伐灭南燕、后秦，代晋建宋','高帝萧道成':'代宋建齐','武帝陈霸先':'代梁建陈','惠宗建文':'削藩与靖难之役','钦宗赵桓':'靖康之变','中宗李显':'复位前后合计达到五年','睿宗李旦复辟':'两次在位合计超过五年'};
+const exceptions={"赵光义（续）":"976年即位，实际在位至997年","北宋（续）":"979年为图界，北宋延续至1127年","李存勖":"灭后梁，建立后唐","郭威":"建立后周，开启周世宗改革的前奏","刘知远":"契丹北撤之际建后汉","后汉":"按950年汉隐帝遇害为终点，951年郭威称帝","契丹／辽（续）":"按916年称帝起算，979年是图界，辽延续至1125年","辽景宗（续）":"实际在位969—982年","后周取秦凤等州":"后周从后蜀夺秦、凤、成、阶四州","孟知祥主蜀":"925年受命，926年入成都","梁晋争霸":"梁与晋王集团的战争，不指后晋"};
 function render(){
  const width=Math.max(750,view.clientWidth)*zoom,k=(width-66)/95,x=t=>33+(t-884)*k;
  plot.replaceChildren();plot.style.width=width+'px';
@@ -107,7 +106,7 @@ function render(){
  }
  for(const {left,w,n,text} of labels){
  const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
- tag.style.fontSize='14px';
+ tag.style.fontSize='14px';tag.title=exceptions[name]||text;
  }
  }
  axis(false);let y=h;
@@ -118,27 +117,32 @@ function render(){
  const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
  el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
  el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
- const concise=type==='reign'&&false&&k<6?name.replace(/^(文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const concise=type==='reign'&&false?name.replace(/^(道武帝|明元帝|太武帝|献文帝|文成帝|孝文帝|宣武帝|孝明帝|文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
  const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
  return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
  }
  function line(entries,type){
  const bars=entries.map(([row,owner])=>bar(row,type,owner));
  const short=bars.filter(b=>!b.inside);
- // 按中心排序，标签保持顺序，先向右避让，再从右边界回推。
+ const stagger=short.length>4;
+ const rows=[[],[]];
+ short.forEach((b,i)=>{b.above=stagger&&i%2===0;rows[+b.above].push(b)});
+ if(stagger)y+=30;
+ for(const row of rows){
  let edge=3;
- for(const b of short){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ for(const b of row){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
  edge=width-3;
- for(const b of [...short].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ for(const b of [...row].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ }
  for(const b of bars){
  b.el.style.top=y+'px';
  const l=b.inside?b.mid-b.tw/2:b.pos;
- b.label.style.left=l+'px';b.label.style.top=(b.inside?y:y+34)+'px';
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:b.above?y-29:y+34)+'px';
  if(!b.inside){
  b.label.classList.add('out');
  const delta=l+b.tw/2-b.mid;
- const lead=add(plot,'leader',b.mid,y+26);
- lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan(delta/8)+'rad)';
+ const lead=add(plot,'leader',b.above?l+b.tw/2:b.mid,b.above?y-8:y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan((b.above?-delta:delta)/8)+'rad)';
  }
  }
  y+=short.length?59:29;
@@ -150,7 +154,13 @@ function render(){
  y+=30;
  for(const track of tracks){
  line(track.map(r=>[r]),'state');
- const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ const selected=[];
+ for(const [owner,,,people] of track)for(const [name,start,end] of people){
+ const prev=selected.at(-1);
+ if(prev&&prev[0][2]===start&&prev[0][0]===name.replace('（续）','')){
+ prev[0][2]=end;prev[0][0]=name;prev[1]+=' / '+owner;
+ }else if(end-start>=5||Object.hasOwn(exceptions,name))selected.push([[name,start,end],owner]);
+ }
  if(selected.length)line(selected,'reign');
  y+=4;
  }
