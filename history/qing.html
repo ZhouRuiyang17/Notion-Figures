@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清朝 · 1616—1912年</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf8;color:#142c44;font:16px/1.5 "Times New Roman",SimSun,serif}
+header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2%}
+h1{font-size:21px;margin:0 auto 0 0}button,footer,small{font:13px/1.5 "Microsoft YaHei",sans-serif}
+button{background:white;color:inherit;border:1px solid #bdc4ca;border-radius:4px;padding:4px 9px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#213b51;color:white}
+#view{overflow:auto;max-height:calc(100dvh - 106px);min-height:250px;scrollbar-color:#909ba6 #eee}
+#plot{position:relative;background:linear-gradient(#fbfaf8 27px,#eeedec 27px);isolation:isolate}
+#axis{height:27px;position:sticky;top:0;background:#fbfaf8;z-index:5;font-size:14px}
+.tick,.guide,.mark,.bar,.label{position:absolute}
+.tick{transform:translateX(-50%);bottom:1px;font-variant-numeric:tabular-nums}
+.guide,.mark{top:23px;bottom:0;width:1px;background:#898989;pointer-events:none}
+.mark{background:#e84421;width:3px;z-index:2;border-radius:3px;opacity:.86;transform:translateX(-50%)}
+.bar{height:23px;border:2px solid #606060;border-radius:4px;background:#f9f9f9;cursor:help}
+.state{background:#bcbcbc}.period{background:#717171;border-color:#585858}.event{background:#df4420;border-color:#ae3115}
+.label{white-space:nowrap;line-height:23px;font-size:17px;z-index:3;pointer-events:none}
+.bar:hover,.bar:focus-visible{outline:2px solid #214c74;outline-offset:2px}
+footer{color:#495969;gap:14px}footer i{display:inline-block;width:19px;height:11px;border:1px solid #666;border-radius:2px;margin-right:5px}
+a{color:inherit}#info{margin-left:auto}
+@media(max-width:600px){header{gap:5px}h1{font-size:17px}small{display:none}#info{margin:0}footer{gap:7px}}
+@media print{#view{max-height:none}button{display:none}body{print-color-adjust:exact}}
+.bar{border-width:1px;border-radius:2px;height:26px}
+.label{line-height:26px;font-size:17px}
+.label.out{background:#eeedeced;line-height:21px}
+.guide{opacity:.45}.mark{width:2px;opacity:.7}
+.leader{position:absolute;width:1px;background:#555;z-index:2}
+#view{min-height:0}
+.group{position:absolute;z-index:3;background:#eeedec;font:bold 16px/26px SimSun,serif;color:#29475b;border-left:4px solid;padding-left:8px}
+.sep{position:absolute;height:1px;background:#a0abb2}
+#axis{top:0}
+#info{font-size:12px}
+.scale{position:sticky;background:#fbfaf8;z-index:6;box-shadow:0 0 0 1px #d8d8d8}
+.scale .tick{bottom:auto;font-size:14px;line-height:20px;white-space:nowrap}
+.scale .major{color:#ae291c;font-weight:bold;font-size:15px}
+.state{background:#c0d2ea;border-color:#556f91}
+.reign{background:#c9e7d2;border-color:#448259}
+.period{background:#836747;border-color:#705232}
+.point,footer i.point{height:12px;width:12px;background:#d02f20;border:1px solid #a92416;transform:rotate(45deg) scale(.82);border-radius:1px}
+.bar.point{margin-top:7px;z-index:3}
+footer i.point{margin-right:7px}
+.mark{background:#cf3526;opacity:.85}
+@media print{.scale{position:relative}}
+
+select{padding:5px;border:1px solid #bdc4ca;background:white;color:inherit;border-radius:4px}
+body{height:100dvh;display:flex;flex-direction:column}
+#view{flex:1;max-height:none;min-height:175px}
+#plot{background:#f1f2ef}
+.label{font-size:16px}.label.out{background:#f1f2efef}
+.region{position:absolute;left:0;right:0;background:#dfe6e7;border-top:1px solid #b4c2c6;line-height:25px}
+.region strong{position:sticky;left:8px;display:inline-block;padding:0 10px;background:#dfe6e7;z-index:4}
+.scale{font-size:14px}.major{background:#fbfaf8}
+footer{gap:9px;padding:6px 1%}
+#info{max-width:100%;color:#365764}
+header{padding:7px 1%}
+@media(max-width:600px){footer{font-size:11px}footer i{width:11px}header{gap:4px}button{padding:3px 5px}h1{font-size:16px}}
+.mark{z-index:1}.bar,.region{z-index:2}.leader{z-index:2}.bar.point{z-index:3}.label{z-index:4}.scale{z-index:6}
+.life{background:#75679b;border-color:#524576}
+#info{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+@media(max-height:430px){header,footer{padding:2px}footer{font-size:11px}}
+</style>
+<header><h1>清朝　<small>公元 1616—1912 年</small></h1>
+<button id="late" aria-pressed="false">晚清 1840—1912</button><select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
+<div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">在位按即位年 · 悬停查看详情</span></footer>
+<script>
+// 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
+const regions=[
+['后金与清 · 君主在位',[
+ [['后金',1616,1636,[['努尔哈赤',1616,1626],['皇太极',1626,1636]]],
+ ['清',1636,1912,[['皇太极',1636,1643],['顺治帝',1643,1661],['康熙帝',1661,1722],['雍正帝',1722,1735],['乾隆帝',1735,1796],['嘉庆帝',1796,1820],['道光帝',1820,1850],['咸丰帝',1850,1861],['同治帝',1861,1875],['光绪帝',1875,1908],['宣统帝',1908,1912]]]]
+],[
+ ['多尔衮摄政',1643,1650],['康熙亲政',1667],['擒鳌拜',1669],['雍正设密储',1723],['乾隆禅位后训政',1796,1799],['嘉庆亲政·查办和珅',1799],['辛酉政变·两宫垂帘',1861],['同治亲政',1873],['光绪大婚·慈禧归政',1889],['戊戌政变后慈禧训政',1898,1908],['光绪、慈禧去世·溥仪即位',1908],['载沣摄政',1908,1911]
+]],
+['战争与边疆',[],[
+ ['七大恨·攻抚顺',1618],['萨尔浒之战',1619],['取辽沈',1621],['迁都沈阳',1625],['宁远之战',1626],['察哈尔部归附',1635],['清军攻朝鲜',1636,1637],['松锦之战',1640,1642],['清军入南京·弘光亡',1645],['郑成功收复台湾·永历帝遇害',1662],['三藩之乱',1673,1681],['澎湖之战·郑氏归降',1683],['雅克萨之战',1685,1686],['中俄尼布楚条约',1689],['多伦会盟',1691],['昭莫多之战',1696],['清军入藏逐准噶尔军',1720],['设驻藏大臣',1727],['平定准噶尔',1755,1757],['平大小和卓',1758,1759],['设伊犁将军',1762],['土尔扈特东归',1771],['颁藏内善后章程',1793],['左宗棠收复新疆',1876,1878],['新疆建省',1884],['台湾建省',1885]
+]],
+['制度、财政与社会',[],[
+ ['努尔哈赤建后金',1616],['改族名为满洲',1635],['剃发令推行',1645],['《康熙字典》成书',1716],['颁更名田令',1669],['滋生人丁永不加赋',1712],['摊丁入亩陆续推行',1723,1735],['西南大规模改土归流',1726,1731],['军机处初设',1729],['广州一口通商',1757],['纂修四库全书',1773,1782],['川楚陕白莲教起义',1796,1804],['天理教起义',1813],['太平天国运动',1851,1864],['捻军起义',1853,1868],['定都天京·湘军兴起',1853],['天京事变',1856],['天京陷落',1864],['义和团运动',1898,1900]
+]],
+['对外关系与条约',[],[
+ ['马戛尔尼使团来华',1793],['虎门销烟',1839],['第一次鸦片战争',1840,1842],['第二次鸦片战争',1856,1860],['瑷珲条约·天津条约',1858],['英法联军入京·北京条约',1860],['中法战争',1883,1885],['中俄伊犁条约',1881],['甲午中日战争',1894,1895],['八国联军入京',1900],['辛丑条约',1901],['日俄战争',1904,1905]
+]],
+['改革与革命',[],[
+ ['洋务运动',1861,1895],['设总理衙门',1861],['京师同文馆设立',1862],['北洋海军成军',1888],['江南制造总局成立',1865],['兴中会成立',1894],['公车上书',1895],['戊戌变法·戊戌政变',1898],['清末新政',1901,1911],['废科举·同盟会成立',1905],['宣布预备立宪',1906],['钦定宪法大纲',1908],['皇族内阁·保路运动',1911],['中华民国临时政府成立',1912]
+]]
+];
+const pins=[[1636,'皇太极改国号清'],[1644,'明亡·清入关'],[1842,'南京条约'],[1895,'马关条约'],[1911,'武昌起义'],[1912,'清帝退位']];
+const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
+let late=false,zoom=1,show=true,offsets={},axisHeight;
+function add(parent,cls,x,y,w,text){
+ const el=document.createElement('div');el.className=cls;
+ if(x!=null)el.style.left=x+'px';if(y!=null)el.style.top=y+'px';if(w!=null)el.style.width=w+'px';
+ if(text!=null)el.textContent=text;parent.append(el);return el;
+}
+// 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
+const exceptions={
+ '努尔哈赤':'按1616年称汗建后金起算，1583年已起兵。',
+ '皇太极':'1626年继汗位，1636年称帝建清，合并为一段在位条。',
+ '顺治帝':'福临1643年即位，次年改元顺治并入关。',
+ '康熙帝':'玄烨1661年即位，1662年改元康熙。',
+ '雍正帝':'胤禛1722年即位，1723年改元雍正。',
+ '乾隆帝':'弘历1735年即位，1796年让位，此后仍掌握实权。',
+ '嘉庆帝':'颙琰1796年即位，1799年亲政。',
+ '道光帝':'旻宁1820年即位，1821年改元道光。',
+ '咸丰帝':'奕詝1850年即位，1851年改元咸丰。',
+ '同治帝':'载淳1861年即位，同治十三年十二月去世，公历1875年1月。',
+ '光绪帝':'载湉1875年即位，1887年举行亲政典礼，1889年大婚后慈禧归政。',
+ '宣统帝':'溥仪为清朝末帝，1908年即位，1912年2月12日退位。',
+ '明亡·清入关':'李自成攻占北京，崇祯帝殉国。清军入关，清廷迁都北京。南明继续抗清。',
+ '军机处初设':'以雍正七年办理西北军务设军机房为起点，机构与名称逐步定型。',
+ '广州一口通商':'主要指西洋商船的海上贸易，并非关闭所有边境贸易。',
+ '摊丁入亩陆续推行':'图示雍正朝集中推行阶段，各省起止时间有别。',
+ '洋务运动':'约自19世纪60年代至甲午战争，条形为常用分期。',
+ '武昌起义':'1911年10月10日武昌起义，各省相继响应。',
+ '清帝退位':'1912年2月12日隆裕太后以宣统帝名义颁布退位诏书。'
+};
+function render(){
+ const first=late?1840:1616;
+ const width=Math.max(late?750:980,view.clientWidth)*zoom,k=(width-90)/(1912-first),x=t=>45+(Math.max(t,first)-first)*k;
+ plot.replaceChildren();plot.style.width=width+'px';
+ const labels=[],ends=[];
+ if(show)for(const [t,name] of pins){if(t<first)continue;
+ const text=t+' '+name,w=38+name.length*16;
+ const left=Math.max(3,Math.min(width-w-3,x(t)-w/2));
+ let n=0;while(ends[n]>left-6)n++;
+ ends[n]=left+w;labels.push({left,w,n,text});
+ add(plot,'mark',x(t));
+ }
+ const h=axisHeight=28+ends.length*24;
+ function axis(bottom){
+ const a=add(plot,'scale');a.style.height=h+'px';a.style[bottom?'bottom':'top']='0';
+ const step=k>48?1:k>13?5:k>3.6?10:20;
+ for(let t=Math.ceil(first/step)*step;t<=1912;t+=step){
+ if(!bottom)add(plot,'guide',x(t));
+ add(a,'tick',x(t),bottom?1:h-22,null,t);
+ }
+ for(const {left,w,n,text} of labels){
+ const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
+ tag.style.fontSize='14px';tag.title=exceptions[name]||text;
+ }
+ }
+ axis(false);let y=h;
+ function bar([name,start,end],type,owner){
+ const left=end?x(start):x(start)-6,w=end?Math.max(3,x(end)-left):12;
+ const el=add(plot,'bar '+type,left,0,w);
+ const notes=exceptions;
+ const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
+ el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
+ el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
+ const concise=type==='reign'&&false?name.replace(/^(道武帝|明元帝|太武帝|献文帝|文成帝|孝文帝|宣武帝|孝明帝|文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
+ return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
+ }
+ function line(entries,type){
+ const bars=entries.filter(([r])=>r[2]>first).map(([row,owner])=>bar(row,type,owner));
+ const short=bars.filter(b=>!b.inside);
+ const stagger=short.length>4;
+ const rows=[[],[]];
+ short.forEach((b,i)=>{b.above=stagger&&i%2===0;rows[+b.above].push(b)});
+ if(stagger)y+=30;
+ for(const row of rows){
+ let edge=3;
+ for(const b of row){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ edge=width-3;
+ for(const b of [...row].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ }
+ for(const b of bars){
+ b.el.style.top=y+'px';
+ const l=b.inside?b.mid-b.tw/2:b.pos;
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:b.above?y-29:y+34)+'px';
+ if(!b.inside){
+ b.label.classList.add('out');
+ const delta=l+b.tw/2-b.mid;
+ const lead=add(plot,'leader',b.above?l+b.tw/2:b.mid,b.above?y-8:y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan((b.above?-delta:delta)/8)+'rad)';
+ }
+ }
+ y+=short.length?59:29;
+ }
+ for(const [region,tracks,events] of regions){
+ offsets[region]=y-h;
+ const strip=add(plot,'region',0,y);
+ const strong=document.createElement('strong');strong.textContent=late&&region.startsWith("后金")?"晚清 · 君主在位":region;strip.append(strong);
+ y+=30;
+ for(const track of tracks){
+ line(track.map(r=>[r]),'state');
+ const selected=[];
+ for(const [owner,,,people] of track)for(const [name,start,end] of people){
+ const prev=selected.at(-1);
+ if(prev&&prev[0][2]===start&&prev[0][0]===name.replace('（续）','')){
+ prev[0][2]=end;prev[0][0]=name;prev[1]+=' / '+owner;
+ }else if(end-start>=5||Object.hasOwn(exceptions,name))selected.push([[name,start,end],owner]);
+ }
+ if(selected.length)line(selected,'reign');
+ y+=4;
+ }
+ const lanes=[];
+ for(const event of events.slice().sort((a,b)=>a[1]-b[1])){if((event[2]??event[1])<first)continue;
+ const b=bar(event,event[3]|| (event[2]?'period':'point'),region);
+ const {left,w,tw,mid,inside,label,el}=b;
+ const choices=inside?[mid-tw/2]:[left+w+6,left-tw-6].filter(l=>l>=3&&l+tw<width);
+ if(mid>width*0.85)choices.reverse();let i=0,l;
+ for(;i<=lanes.length;i++){
+ l=choices.find(v=>!lanes[i]?.some(([a,z])=>Math.max(v+tw,left+w)+9>a&&Math.min(v,left)<z+9));
+ if(l!==undefined)break;
+ }
+ l??=Math.max(0,Math.min(left,width-tw));
+ (lanes[i]??=[]).push([Math.min(l,left),Math.max(l+tw,left+w)]);
+ el.style.top=(y+29*i)+'px';label.style.left=l+'px';label.style.top=(y+29*i+(inside?0:2))+'px';
+ if(inside)label.style.color='white';else label.classList.add('out');
+ }
+ y+=lanes.length*29+3;
+ }
+ add(plot,'space').style.height=y-h+'px';axis(true);plot.style.height=y+h+'px';
+}
+for(const [name] of regions)$('region').add(new Option(name,name));
+$('region').onchange=e=>{view.scrollTop=offsets[e.target.value]||0;e.target.value=''};
+function resize(next){
+
+ const fraction=(view.scrollLeft+view.clientWidth/2)/plot.offsetWidth;
+ zoom=Math.max(1,Math.min(16,next));render();
+ view.scrollLeft=zoom===1?0:fraction*plot.offsetWidth-view.clientWidth/2;
+}
+$('plus').onclick=()=>resize(zoom*1.6);$('minus').onclick=()=>resize(zoom/1.6);function range(value){
+ late=value;zoom=1;$('late').setAttribute('aria-pressed',String(late));
+ document.querySelector('h1 small').textContent=late?'公元 1840—1912 年':'公元 1616—1912 年';
+ render();view.scrollTo(0,0);
+}
+$('fit').onclick=()=>range(false);
+$('late').onclick=()=>range(!late);
+$('marks').onclick=()=>{$('marks').setAttribute('aria-pressed',show=!show);render()};
+if(!pins.length)$("marks").hidden=true;render();new ResizeObserver(render).observe(view);
+</script></html>
