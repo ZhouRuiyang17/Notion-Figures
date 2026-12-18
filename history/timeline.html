@@ -36,9 +36,9 @@ a{color:inherit}#info{margin-left:auto}
 #info{font-size:12px}
 </style>
 <header><h1>三国魏晋　<small>公元 196—316 年</small></h1>
-<button id="marks" aria-pressed="true">赤壁之战 208 · 夷陵之战 222</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
+<button id="marks" aria-pressed="true">208 赤壁之战</button><button id="jing" aria-pressed="false">219 襄樊·渡江</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i style="background:white"></i>在位</span><span><i class="period"></i>历史阶段</span><span><i class="event"></i>重大事件</span><span id="info">按原表纪年 · 悬停查看年份</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i style="background:white"></i>在位</span><span><i class="period"></i>本方事件与阶段</span><span><i style="width:3px;background:#e84421;border:0"></i>格局性事件</span><span id="info">按原表纪年 · 悬停查看年份</span></footer>
 <script>
 // 名称、起年、止年（单年事件留空）、类型、可选说明
 const groups=[['曹魏 · 司马晋', [
@@ -49,16 +49,16 @@ const groups=[['曹魏 · 司马晋', [
 ['文帝曹丕',220,226],
 ['明帝曹叡',226,239],
 ['邵陵厉公曹芳',239,254],
-['高平陵事变',249,null,'event'],
+['高平陵事变',249,null,'period'],
 ['高贵乡公曹髦',254,260],
-['司马昭弑君',260,null,'event','曹髦讨司马昭，死于成济之手'],
+['司马昭弑君',260,null,'period','曹髦讨司马昭，死于成济之手'],
 ['元帝曹奂',260,266],
 ['西晋',265,316,'state'],
 ['武帝司马炎',266,290],
 ['太康之治',280,289,'period'],
 ['惠帝司马衷',290,307],
-['元康之治·南风干政',291,299,'event'],
-['八王之乱',300,306,'event','全程为291—306年，条形依原图突出300年后阶段'],
+['元康之治·南风干政',291,299,'period'],
+['八王之乱',300,306,'period','全程为291—306年，条形依原图突出300年后阶段'],
 ['怀帝司马炽',307,313],
 ['愍帝司马邺',313,316]
 ]],['蜀汉',[
@@ -67,6 +67,7 @@ const groups=[['曹魏 · 司马晋', [
 ['襄樊之战',219,null,'period'],
 ['蜀国',221,264,'state'],
 ['昭烈帝刘备',221,223],
+['夷陵之战',221,222,'period','刘备东征败退白帝城，孙吴守住荆州'],
 ['白帝托孤',223,null,'period'],
 ['后主刘禅',223,263],
 ['七擒孟获',225,null,'period'],
@@ -85,7 +86,7 @@ const groups=[['曹魏 · 司马晋', [
 ['末帝孙皓',264,280]
 ]]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
-let zoom=1,show=true;
+let zoom=1,show=true,jing=false;
 function item(parent,cls,x,y,w,text){
  const el=document.createElement('div');el.className=cls;
  el.style.left=x+'px';if(y!=null)el.style.top=y+'px';if(w!=null)el.style.width=w+'px';
@@ -98,14 +99,21 @@ function render(){
  for(let yr=200;yr<=316;yr+=scale>45?1:scale>15?5:10){
  item(plot,'guide',x(yr));item(axis,'tick',x(yr),null,null,yr);
  }
- if(show)for(const [yr,name] of [[208,'赤壁之战'],[222,'夷陵之战']])item(plot,'mark',x(yr)).title=name;
- // 政权与帝王各占一条连续轨道，事件按标签占用范围分行。
- let top=36;
+ const pins=[];
+ if(show)pins.push([208,'赤壁之战']);
+ if(jing)pins.push([219,'襄樊·渡江']);
+ axis.style.height=pins.length?'51px':'27px';
+ for(const [yr,name] of pins){
+ const line=item(plot,'mark',x(yr));line.style.top='50px';
+ const tag=item(axis,'tick',x(yr),25,null,yr+' '+name);
+ tag.style.cssText+=';white-space:nowrap;color:#ad3218;bottom:auto;font-weight:bold;transform:translateX('+(pins.length===1?'-50%':yr===208?'-80%':'-18%')+')';
+ }
+ let top=pins.length?60:36;
  for(const [group,rows] of groups){
  const color=['#bdc9da','#b9d6c5','#edd0b7'][groups.findIndex(g=>g[0]===group)];
  if(top>36)item(plot,'sep',0,top-6,width);
  item(plot,'group',9,top,null,group);
- const data=rows.map(([name,start,end,type='',note])=>{
+ const data=rows.filter(row=>!jing||!['襄樊之战','白衣渡江'].includes(row[0])).map(([name,start,end,type='',note])=>{
  const left=x(start),w=x(end??start+1)-left;
  const bar=item(plot,'bar '+type,left,0,w);
  if(type==='state')bar.style.background=color;
@@ -167,6 +175,7 @@ function resize(k){
 }
 $('plus').onclick=()=>resize(zoom*1.6);$('minus').onclick=()=>resize(zoom/1.6);$('fit').onclick=()=>resize(1);
 $('marks').onclick=()=>{$('marks').setAttribute('aria-pressed',show=!show);render()};
+$('jing').onclick=()=>{$('jing').setAttribute('aria-pressed',jing=!jing);render()};
 render();new ResizeObserver(render).observe(view);
 </script></html>
 
