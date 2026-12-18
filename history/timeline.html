@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曹魏与西晋年表 · 196—316年</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf8;color:#142c44;font:16px/1.5 "Times New Roman",SimSun,serif}
+header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2%}
+h1{font-size:21px;margin:0 auto 0 0}button,footer,small{font:13px/1.5 "Microsoft YaHei",sans-serif}
+button{background:white;color:inherit;border:1px solid #bdc4ca;border-radius:4px;padding:4px 9px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#213b51;color:white}
+#view{overflow:auto;max-height:calc(100dvh - 106px);min-height:250px;scrollbar-color:#909ba6 #eee}
+#plot{position:relative;background:linear-gradient(#fbfaf8 27px,#eeedec 27px);isolation:isolate}
+#axis{height:27px;position:sticky;top:0;background:#fbfaf8;z-index:5;font-size:14px}
+.tick,.guide,.mark,.bar,.label{position:absolute}
+.tick{transform:translateX(-50%);bottom:1px;font-variant-numeric:tabular-nums}
+.guide,.mark{top:23px;bottom:0;width:1px;background:#898989;pointer-events:none}
+.mark{background:#e84421;width:3px;z-index:2;border-radius:3px;opacity:.86;transform:translateX(-50%)}
+.bar{height:23px;border:2px solid #606060;border-radius:4px;background:#f9f9f9;cursor:help}
+.state{background:#bcbcbc}.period{background:#717171;border-color:#585858}.event{background:#df4420;border-color:#ae3115}
+.label{white-space:nowrap;line-height:23px;font-size:17px;z-index:3;pointer-events:none}
+.bar:hover,.bar:focus-visible{outline:2px solid #214c74;outline-offset:2px}
+footer{color:#495969;gap:14px}footer i{display:inline-block;width:19px;height:11px;border:1px solid #666;border-radius:2px;margin-right:5px}
+a{color:inherit}#info{margin-left:auto}
+@media(max-width:600px){header{gap:5px}h1{font-size:17px}small{display:none}#info{margin:0}footer{gap:7px}}
+@media print{#view{max-height:none}button{display:none}body{print-color-adjust:exact}}
+</style>
+<header><h1>曹魏与西晋年表　<small>公元 196—316 年</small></h1>
+<button id="marks" aria-pressed="true">208 / 222 标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
+<div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
+<footer><span><i class="state"></i>政权</span><span><i style="background:white"></i>在位</span><span><i class="period"></i>历史阶段</span><span><i class="event"></i>重大事件</span><span id="info">悬停或点按条形查看年代</span></footer>
+<script>
+// 名称、起年、止年（单年事件留空）、类型、可选说明
+const rows=[
+['挟天子以令诸侯',196,null,'period'],
+['官渡之战',200,null,'period'],
+['定河北、收匈奴、灭乌桓',200,207,'period','按原图合列，207 年曹操北征乌桓'],
+['曹魏',220,265,'state'],
+['文帝曹丕',220,226],
+['明帝曹叡',226,239],
+['邵陵厉公曹芳',239,254],
+['高平陵事变',249,null,'event'],
+['高贵乡公曹髦',254,260],
+['司马昭弑君',260,null,'event','曹髦讨司马昭，死于成济之手'],
+['元帝曹奂',260,265],
+['西晋',265,316,'state'],
+['武帝司马炎',265,290],
+['太康之治',280,289,'period'],
+['惠帝司马衷',290,307],
+['元康之治·贾南风干政',291,299,'event'],
+['八王之乱',300,306,'event','全程为291—306年，条形依原图突出300年后阶段'],
+['怀帝司马炽',307,311],
+['愍帝司马邺',313,316]
+];
+const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
+let zoom=1,show=true;
+function item(parent,cls,x,y,w,text){
+ const el=document.createElement('div');el.className=cls;
+ el.style.left=x+'px';if(y!=null)el.style.top=y+'px';if(w!=null)el.style.width=w+'px';
+ if(text)el.textContent=text;parent.append(el);return el;
+}
+function render(){
+ const width=Math.max(450,view.clientWidth)*zoom,scale=(width-66)/120,x=year=>33+(year-196)*scale;
+ plot.replaceChildren();plot.style.width=width+'px';
+ const step=Math.max(32,Math.min(44,Math.floor((innerHeight-158)/rows.length)));
+ plot.style.height=40+step*rows.length+'px';
+ const axis=item(plot,'axis',0);axis.id='axis';
+ for(let yr=200;yr<=316;yr+=scale>45?1:scale>15?5:10){
+ item(plot,'guide',x(yr));item(axis,'tick',x(yr),null,null,yr);
+ }
+ if(show)for(const yr of [208,222])item(plot,'mark',x(yr));
+ rows.forEach(([name,start,end,type='',note],i)=>{
+ const y=30+i*step+(step-23)/2,left=x(start),w=Math.max(7,x(end??start+1)-left);
+ const bar=item(plot,'bar '+type,left,y,w);
+ const tip=(end?start+'—'+end:start)+'年 · '+name+(note?'　'+note:'');
+ bar.tabIndex=0;bar.title=tip;bar.setAttribute('aria-label',tip);
+ bar.onmouseenter=bar.onfocus=bar.onclick=()=>$('info').textContent=tip;
+ const label=item(plot,'label',0,y,null,name),tw=label.offsetWidth;
+ const inside=tw+3<=w;
+ label.style.left=(inside?left+(w-tw)/2:left+w+6+tw<width?left+w+6:left-6-tw)+'px';
+ if(!inside)label.style.textShadow="0 0 3px #fff,0 0 3px #fff";if(inside&&['period','event'].includes(type))label.style.color='white';
+ });
+}
+function resize(k){
+ const ratio=(view.scrollLeft+view.clientWidth/2)/plot.offsetWidth;
+ zoom=Math.max(1,Math.min(16,k));render();
+ view.scrollLeft=zoom===1?0:ratio*plot.offsetWidth-view.clientWidth/2;
+}
+$('plus').onclick=()=>resize(zoom*1.6);$('minus').onclick=()=>resize(zoom/1.6);$('fit').onclick=()=>resize(1);
+$('marks').onclick=()=>{$('marks').setAttribute('aria-pressed',show=!show);render()};
+render();new ResizeObserver(render).observe(view);
+</script></html>
+
