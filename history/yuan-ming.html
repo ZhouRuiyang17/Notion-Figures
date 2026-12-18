@@ -66,14 +66,13 @@ header{padding:7px 1%}
 <header><h1>元明　<small>公元 1271—1644 年</small></h1>
 <select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span id="info">君主选录 · 悬停或点按查看纪年</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">传统纪年 · 君主选录 · 悬停查看详情</span></footer>
 <script>
 // 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
 const regions=[
-["元明",[[["元朝",1271,1368,[]],["明朝",1368,1644,[["太祖洪武",1368,1398],["惠宗建文",1398,1402],["太宗永乐",1402,1424],["仁宗弘熙",1424,1425],["宣宗宣德",1425,1435],["英宗正统",1435,1449],["代宗景泰",1449,1457],["英宗复辟",1457,1464],["宪宗成化",1464,1487],["孝宗弘治",1487,1505],["武宗正德",1505,1521],["世宗嘉靖",1521,1566],["穆宗隆庆",1566,1572],["神宗万历",1572,1620],["光宗泰昌",1620,1620],["熹宗天启",1620,1627],["崇祯",1627,1644]]]]],[["上升期",1368,1449],["朱标去世",1392,null],["靖难之役",1399,1402],["土木之变",1449,null],["守成期",1449,1521],["英宗复辟",1457],["大礼议",1521,1524],["衰落期",1522,1644],["嘉靖久不视朝",1542,1566],["张居正改革",1573,1582],["国本之争",1586,1601],["万历久不视朝",1586,1620]]],
-["后金",[[["后金",1616,1636,[["努尔哈赤",1616,1626],["皇太极",1626,1636]]],["清（续）",1636,1644,[["皇太极",1636,1643]]]]],[["努尔哈赤起兵·统一诸部",1583,1616],["迁都辽阳",1621,null],["迁都沈阳",1625,null],["改国号清",1636]]]
-];
-const pins=[];
+["元明",[[["元朝",1271,1368,[["世祖忽必烈",1271,1294],["成宗铁穆耳",1294,1307],["仁宗",1311,1320],["泰定帝",1323,1328],["惠宗（续）",1333,1368]]],["明朝",1368,1644,[["太祖洪武",1368,1398],["惠宗建文",1398,1402],["太宗永乐",1402,1424],["仁宗弘熙",1424,1425],["宣宗宣德",1425,1435],["英宗正统",1435,1449],["代宗景泰",1449,1457],["英宗复辟",1457,1464],["宪宗成化",1464,1487],["孝宗弘治",1487,1505],["武宗正德",1505,1521],["世宗嘉靖",1521,1566],["穆宗隆庆",1566,1572],["神宗万历",1572,1620],["光宗泰昌",1620,1620],["熹宗天启",1620,1627],["崇祯",1627,1644]]]]],[["定都大都",1272],["攻破襄阳",1273],["南宋临安降元",1276],["平定乃颜",1287],["通惠河通航",1293],["延祐开科",1315],["南坡之变",1323],["两都之战",1328],["治河·红巾军起义",1351],["朱元璋据应天",1356],["鄱阳湖之战",1363],["胡惟庸案·废丞相",1380],["蓝玉案",1393],["靖难之役",1399,1402],["郑和七下西洋",1405,1433],["永乐五征漠北",1410,1424],["迁都北京",1421],["仁宣之治",1424,1435],["夺门之变·英宗复辟",1457],["弘治中兴",1488,1505],["大礼议",1521,1524],["庚戌之变",1550],["东南抗倭",1555,1567],["隆庆开关",1567],["隆庆和议·俺答封贡",1571],["张居正改革",1573,1582],["推广一条鞭法",1581],["国本之争",1586,1601],["平宁夏之乱",1592],["明援朝抗日",1592,1598],["播州之役平定",1600],["东林书院复兴",1604],["梃击案",1615],["红丸案·移宫案",1620],["宁远之战",1626],["明末农民战争",1627,1644],["李自成据西安",1643]]],
+["建州女真·后金与清",[[["后金",1616,1636,[["努尔哈赤",1616,1626],["皇太极",1626,1636]]],["清（续）",1636,1644,[["皇太极",1636,1643]]]]],[["努尔哈赤起兵",1583],["建立八旗",1615],["后金建立",1616],["七大恨·攻抚顺",1618],["占辽沈·迁辽阳",1621],["迁都沈阳",1625],["改族名为满洲",1635],["皇太极称帝·改国号清",1636],["松锦之战",1640,1642]]]];
+const pins=[[1279,"崖山·南宋亡"],[1368,"明立·元北撤"],[1449,"土木之变·北京保卫战"],[1619,"萨尔浒之战"],[1644,"明亡·清入关"]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
 let zoom=1,show=true,offsets={},axisHeight;
 function add(parent,cls,x,y,w,text){
@@ -82,7 +81,7 @@ function add(parent,cls,x,y,w,text){
  if(text!=null)el.textContent=text;parent.append(el);return el;
 }
 // 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
-const exceptions={'武帝刘裕':'北伐灭南燕、后秦，代晋建宋','高帝萧道成':'代宋建齐','武帝陈霸先':'代梁建陈','惠宗建文':'削藩与靖难之役','钦宗赵桓':'靖康之变','中宗李显':'复位前后合计达到五年','睿宗李旦复辟':'两次在位合计超过五年'};
+const exceptions={"世祖忽必烈":"1260年即汗位，此处从1271年建国号元起绘","惠宗（续）":"1368年北撤，1370年卒","惠宗建文":"削藩引发靖难，失去帝位","清（续）":"图止于1644年，清朝继续存在","努尔哈赤":"按1616年建后金起算","明朝":"按北京陷落为终点，南明诸政权另计","明亡·清入关":"李自成入北京，崇祯帝殉国。清军入关，同年迁都北京。"};
 function render(){
  const width=Math.max(930,view.clientWidth)*zoom,k=(width-66)/373,x=t=>33+(t-1271)*k;
  plot.replaceChildren();plot.style.width=width+'px';
@@ -104,7 +103,7 @@ function render(){
  }
  for(const {left,w,n,text} of labels){
  const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
- tag.style.fontSize='14px';
+ tag.style.fontSize='14px';tag.title=exceptions[name]||text;
  }
  }
  axis(false);let y=h;
@@ -115,27 +114,32 @@ function render(){
  const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
  el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
  el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
- const concise=type==='reign'&&false&&k<6?name.replace(/^(文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const concise=type==='reign'&&false?name.replace(/^(道武帝|明元帝|太武帝|献文帝|文成帝|孝文帝|宣武帝|孝明帝|文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
  const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
  return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
  }
  function line(entries,type){
  const bars=entries.map(([row,owner])=>bar(row,type,owner));
  const short=bars.filter(b=>!b.inside);
- // 按中心排序，标签保持顺序，先向右避让，再从右边界回推。
+ const stagger=short.length>4;
+ const rows=[[],[]];
+ short.forEach((b,i)=>{b.above=stagger&&i%2===0;rows[+b.above].push(b)});
+ if(stagger)y+=30;
+ for(const row of rows){
  let edge=3;
- for(const b of short){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ for(const b of row){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
  edge=width-3;
- for(const b of [...short].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ for(const b of [...row].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ }
  for(const b of bars){
  b.el.style.top=y+'px';
  const l=b.inside?b.mid-b.tw/2:b.pos;
- b.label.style.left=l+'px';b.label.style.top=(b.inside?y:y+34)+'px';
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:b.above?y-29:y+34)+'px';
  if(!b.inside){
  b.label.classList.add('out');
  const delta=l+b.tw/2-b.mid;
- const lead=add(plot,'leader',b.mid,y+26);
- lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan(delta/8)+'rad)';
+ const lead=add(plot,'leader',b.above?l+b.tw/2:b.mid,b.above?y-8:y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan((b.above?-delta:delta)/8)+'rad)';
  }
  }
  y+=short.length?59:29;
@@ -147,7 +151,13 @@ function render(){
  y+=30;
  for(const track of tracks){
  line(track.map(r=>[r]),'state');
- const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ const selected=[];
+ for(const [owner,,,people] of track)for(const [name,start,end] of people){
+ const prev=selected.at(-1);
+ if(prev&&prev[0][2]===start&&prev[0][0]===name.replace('（续）','')){
+ prev[0][2]=end;prev[0][0]=name;prev[1]+=' / '+owner;
+ }else if(end-start>=5||Object.hasOwn(exceptions,name))selected.push([[name,start,end],owner]);
+ }
  if(selected.length)line(selected,'reign');
  y+=4;
  }
