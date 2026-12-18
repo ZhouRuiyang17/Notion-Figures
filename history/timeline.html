@@ -24,6 +24,12 @@ footer{color:#495969;gap:14px}footer i{display:inline-block;width:19px;height:11
 a{color:inherit}#info{margin-left:auto}
 @media(max-width:600px){header{gap:5px}h1{font-size:17px}small{display:none}#info{margin:0}footer{gap:7px}}
 @media print{#view{max-height:none}button{display:none}body{print-color-adjust:exact}}
+.bar{border-width:1px;border-radius:2px;height:26px}
+.label{line-height:26px;font-size:17px}
+.label.out{background:#eeedeced;line-height:21px}
+.guide{opacity:.45}.mark{width:2px;opacity:.7}
+.leader{position:absolute;width:1px;background:#555;z-index:2}
+#view{min-height:0}
 </style>
 <header><h1>曹魏与西晋年表　<small>公元 196—316 年</small></h1>
 <button id="marks" aria-pressed="true">208 / 222 标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
@@ -60,26 +66,62 @@ function item(parent,cls,x,y,w,text){
  if(text)el.textContent=text;parent.append(el);return el;
 }
 function render(){
- const width=Math.max(450,view.clientWidth)*zoom,scale=(width-66)/120,x=year=>33+(year-196)*scale;
+ const width=Math.max(720,view.clientWidth)*zoom,scale=(width-66)/120,x=year=>33+(year-196)*scale;
  plot.replaceChildren();plot.style.width=width+'px';
- const step=Math.max(32,Math.min(44,Math.floor((innerHeight-158)/rows.length)));
- plot.style.height=40+step*rows.length+'px';
  const axis=item(plot,'axis',0);axis.id='axis';
  for(let yr=200;yr<=316;yr+=scale>45?1:scale>15?5:10){
  item(plot,'guide',x(yr));item(axis,'tick',x(yr),null,null,yr);
  }
  if(show)for(const yr of [208,222])item(plot,'mark',x(yr));
- rows.forEach(([name,start,end,type='',note],i)=>{
- const y=30+i*step+(step-23)/2,left=x(start),w=Math.max(7,x(end??start+1)-left);
- const bar=item(plot,'bar '+type,left,y,w);
+ // 政权与帝王各占一条连续轨道，事件按标签占用范围分行。
+ const data=rows.map(([name,start,end,type='',note])=>{
+ const left=x(start),w=x(end??start+1)-left;
+ const bar=item(plot,'bar '+type,left,0,w);
  const tip=(end?start+'—'+end:start)+'年 · '+name+(note?'　'+note:'');
  bar.tabIndex=0;bar.title=tip;bar.setAttribute('aria-label',tip);
  bar.onmouseenter=bar.onfocus=bar.onclick=()=>$('info').textContent=tip;
- const label=item(plot,'label',0,y,null,name),tw=label.offsetWidth;
- const inside=tw+3<=w;
- label.style.left=(inside?left+(w-tw)/2:left+w+6+tw<width?left+w+6:left-6-tw)+'px';
- if(!inside)label.style.textShadow="0 0 3px #fff,0 0 3px #fff";if(inside&&['period','event'].includes(type))label.style.color='white';
+ const label=item(plot,'label',0,0,null,name),tw=label.offsetWidth;
+ return {left,w,bar,label,tw,type,mid:left+w/2,inside:tw+6<=w};
  });
+ const up=[],down=[];let preferUp=true;
+ const clamp=(l,t)=>Math.max(4,Math.min(width-t-4,l));
+ for(const d of data.filter(d=>!d.type&&!d.inside)){
+ const l=clamp(d.mid-d.tw/2,d.tw);
+ const track=preferUp?up:down;
+ const other=track===up?down:up;
+ let i=0;
+ while((up[i]??-1)>l&&(down[i]??-1)>l)i++;
+ const side=(track[i]??-1)<=l?track:other;
+ preferUp=side===down;side[i]=l+d.tw+8;
+ d.offset=(side===up?-1:1)*(i+1);
+ }
+ const reign=74+up.length*29,base=reign+down.length*29+39;
+ const lanes=[];
+ for(const d of data){
+ const {left,w,bar,label,tw,type,mid,inside,offset}=d;
+ let l=mid-tw/2,y=type==='state'?36:reign;
+ if(type&&type!=='state'){
+ if(!inside)l=left+w+5+tw<=width-3?left+w+5:left-tw-5;
+ const start=Math.min(l,left),end=Math.max(l+tw,left+w);
+ let i=0;
+ while(lanes[i]?.some(([a,b])=>end+10>a&&start<b+10))i++;
+ (lanes[i]??=[]).push([start,end]);
+ y=base+i*34;
+ if(inside)label.style.color='white';
+ }
+ bar.style.top=y+'px';
+ let ly=y;
+ if(!inside){
+ label.classList.add('out');ly=y+2;
+ if(offset){
+ l=clamp(l,tw);
+ ly+=offset*29;
+ item(plot,'leader',mid,offset<0?ly+21:y+26,1).style.height=(Math.abs(offset)*29-22)+'px';
+ }
+ }
+ label.style.left=l+'px';label.style.top=ly+'px';
+ }
+ plot.style.height=base+lanes.length*34+4+'px';
 }
 function resize(k){
  const ratio=(view.scrollLeft+view.clientWidth/2)/plot.offsetWidth;
