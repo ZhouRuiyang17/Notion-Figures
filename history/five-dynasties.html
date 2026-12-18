@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五代十国 · 884—979年</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf8;color:#142c44;font:16px/1.5 "Times New Roman",SimSun,serif}
+header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2%}
+h1{font-size:21px;margin:0 auto 0 0}button,footer,small{font:13px/1.5 "Microsoft YaHei",sans-serif}
+button{background:white;color:inherit;border:1px solid #bdc4ca;border-radius:4px;padding:4px 9px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#213b51;color:white}
+#view{overflow:auto;max-height:calc(100dvh - 106px);min-height:250px;scrollbar-color:#909ba6 #eee}
+#plot{position:relative;background:linear-gradient(#fbfaf8 27px,#eeedec 27px);isolation:isolate}
+#axis{height:27px;position:sticky;top:0;background:#fbfaf8;z-index:5;font-size:14px}
+.tick,.guide,.mark,.bar,.label{position:absolute}
+.tick{transform:translateX(-50%);bottom:1px;font-variant-numeric:tabular-nums}
+.guide,.mark{top:23px;bottom:0;width:1px;background:#898989;pointer-events:none}
+.mark{background:#e84421;width:3px;z-index:2;border-radius:3px;opacity:.86;transform:translateX(-50%)}
+.bar{height:23px;border:2px solid #606060;border-radius:4px;background:#f9f9f9;cursor:help}
+.state{background:#bcbcbc}.period{background:#717171;border-color:#585858}.event{background:#df4420;border-color:#ae3115}
+.label{white-space:nowrap;line-height:23px;font-size:17px;z-index:3;pointer-events:none}
+.bar:hover,.bar:focus-visible{outline:2px solid #214c74;outline-offset:2px}
+footer{color:#495969;gap:14px}footer i{display:inline-block;width:19px;height:11px;border:1px solid #666;border-radius:2px;margin-right:5px}
+a{color:inherit}#info{margin-left:auto}
+@media(max-width:600px){header{gap:5px}h1{font-size:17px}small{display:none}#info{margin:0}footer{gap:7px}}
+@media print{#view{max-height:none}button{display:none}body{print-color-adjust:exact}}
+.bar{border-width:1px;border-radius:2px;height:26px}
+.label{line-height:26px;font-size:17px}
+.label.out{background:#eeedeced;line-height:21px}
+.guide{opacity:.45}.mark{width:2px;opacity:.7}
+.leader{position:absolute;width:1px;background:#555;z-index:2}
+#view{min-height:0}
+.group{position:absolute;z-index:3;background:#eeedec;font:bold 16px/26px SimSun,serif;color:#29475b;border-left:4px solid;padding-left:8px}
+.sep{position:absolute;height:1px;background:#a0abb2}
+#axis{top:0}
+#info{font-size:12px}
+.scale{position:sticky;background:#fbfaf8;z-index:6;box-shadow:0 0 0 1px #d8d8d8}
+.scale .tick{bottom:auto;font-size:14px;line-height:20px;white-space:nowrap}
+.scale .major{color:#ae291c;font-weight:bold;font-size:15px}
+.state{background:#c0d2ea;border-color:#556f91}
+.reign{background:#c9e7d2;border-color:#448259}
+.period{background:#836747;border-color:#705232}
+.point,footer i.point{height:12px;width:12px;background:#d02f20;border:1px solid #a92416;transform:rotate(45deg) scale(.82);border-radius:1px}
+.bar.point{margin-top:7px;z-index:3}
+footer i.point{margin-right:7px}
+.mark{background:#cf3526;opacity:.85}
+@media print{.scale{position:relative}}
+
+select{padding:5px;border:1px solid #bdc4ca;background:white;color:inherit;border-radius:4px}
+body{height:100dvh;display:flex;flex-direction:column}
+#view{flex:1;max-height:none;min-height:175px}
+#plot{background:#f1f2ef}
+.label{font-size:16px}.label.out{background:#f1f2efef}
+.region{position:absolute;left:0;right:0;background:#dfe6e7;border-top:1px solid #b4c2c6;line-height:25px}
+.region strong{position:sticky;left:8px;display:inline-block;padding:0 10px;background:#dfe6e7;z-index:4}
+.scale{font-size:14px}.major{background:#fbfaf8}
+footer{gap:9px;padding:6px 1%}
+#info{max-width:100%;color:#365764}
+header{padding:7px 1%}
+@media(max-width:600px){footer{font-size:11px}footer i{width:11px}header{gap:4px}button{padding:3px 5px}h1{font-size:16px}}
+.mark{z-index:1}.bar,.region{z-index:2}.leader{z-index:2}.bar.point{z-index:3}.label{z-index:4}.scale{z-index:6}
+.life{background:#75679b;border-color:#524576}
+#info{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+@media(max-height:430px){header,footer{padding:2px}footer{font-size:11px}}
+</style>
+<header><h1>五代十国　<small>公元 884—979 年</small></h1>
+<select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
+<div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">君主选录 · 悬停或点按查看纪年</span></footer>
+<script>
+// 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
+const regions=[
+["塞外民族",[[["契丹",916,947,[]],["辽（续）",947,960,[]]]],[["阿保机建契丹",916],["辽入汴梁·后晋亡",947]]],
+["中原的五代与二国",[[["后梁",907,923,[]],["后唐",923,936,[]],["后晋",936,947,[]],["后汉",947,951,[]],["后周",951,960,[]]],[["北汉",951,979,[]]],[["南平",924,963,[]]]],[["梁晋争霸",884,923],["契丹扶持北汉",951]]],
+["川地两蜀",[[["前蜀",907,925,[]],["后蜀",934,965,[]]]],[["孟知祥任节度使",925,934],["周取关陇",955,null]]],
+["江南五国",[[["吴越",907,978,[["钱镠",907,932],["钱弘俶",948,978]]]],[["吴",902,937,[]],["南唐",937,975,[]]],[["闽",909,945,[]]],[["楚",907,951,[]]]],[["徐温掌权",907,927],["徐知诰（李昪）",927,943],["持续内乱",933,945],["军阀割据",951,971]]],
+["两广南汉",[[["南汉",917,971,[]]]],[]]
+];
+const pins=[[925,"后唐灭前蜀"],[958,"周攻陷淮南"]];
+const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
+let zoom=1,show=true,offsets={},axisHeight;
+function add(parent,cls,x,y,w,text){
+ const el=document.createElement('div');el.className=cls;
+ if(x!=null)el.style.left=x+'px';if(y!=null)el.style.top=y+'px';if(w!=null)el.style.width=w+'px';
+ if(text!=null)el.textContent=text;parent.append(el);return el;
+}
+// 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
+const exceptions={'武帝刘裕':'北伐灭南燕、后秦，代晋建宋','高帝萧道成':'代宋建齐','武帝陈霸先':'代梁建陈','惠宗建文':'削藩与靖难之役','钦宗赵桓':'靖康之变','中宗李显':'复位前后合计达到五年','睿宗李旦复辟':'两次在位合计超过五年'};
+function render(){
+ const width=Math.max(750,view.clientWidth)*zoom,k=(width-66)/95,x=t=>33+(t-884)*k;
+ plot.replaceChildren();plot.style.width=width+'px';
+ const labels=[],ends=[];
+ if(show)for(const [t,name] of pins){
+ const text=t+' '+name,w=38+name.length*16;
+ const left=Math.max(3,Math.min(width-w-3,x(t)-w/2));
+ let n=0;while(ends[n]>left-6)n++;
+ ends[n]=left+w;labels.push({left,w,n,text});
+ add(plot,'mark',x(t));
+ }
+ const h=axisHeight=28+ends.length*24;
+ function axis(bottom){
+ const a=add(plot,'scale');a.style.height=h+'px';a.style[bottom?'bottom':'top']='0';
+ const step=k>48?1:k>13?5:k>3.6?10:20;
+ for(let t=Math.ceil(884/step)*step;t<=979;t+=step){
+ if(!bottom)add(plot,'guide',x(t));
+ add(a,'tick',x(t),bottom?1:h-22,null,t);
+ }
+ for(const {left,w,n,text} of labels){
+ const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
+ tag.style.fontSize='14px';
+ }
+ }
+ axis(false);let y=h;
+ function bar([name,start,end],type,owner){
+ const left=end?x(start):x(start)-6,w=end?Math.max(3,x(end)-left):12;
+ const el=add(plot,'bar '+type,left,0,w);
+ const notes=exceptions;
+ const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
+ el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
+ el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
+ const concise=type==='reign'&&false&&k<6?name.replace(/^(文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
+ return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
+ }
+ function line(entries,type){
+ const bars=entries.map(([row,owner])=>bar(row,type,owner));
+ const short=bars.filter(b=>!b.inside);
+ // 按中心排序，标签保持顺序，先向右避让，再从右边界回推。
+ let edge=3;
+ for(const b of short){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ edge=width-3;
+ for(const b of [...short].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ for(const b of bars){
+ b.el.style.top=y+'px';
+ const l=b.inside?b.mid-b.tw/2:b.pos;
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:y+34)+'px';
+ if(!b.inside){
+ b.label.classList.add('out');
+ const delta=l+b.tw/2-b.mid;
+ const lead=add(plot,'leader',b.mid,y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan(delta/8)+'rad)';
+ }
+ }
+ y+=short.length?59:29;
+ }
+ for(const [region,tracks,events] of regions){
+ offsets[region]=y-h;
+ const strip=add(plot,'region',0,y);
+ const strong=document.createElement('strong');strong.textContent=region;strip.append(strong);
+ y+=30;
+ for(const track of tracks){
+ line(track.map(r=>[r]),'state');
+ const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ if(selected.length)line(selected,'reign');
+ y+=4;
+ }
+ const lanes=[];
+ for(const event of events){
+ const b=bar(event,event[3]|| (event[2]?'period':'point'),region);
+ const {left,w,tw,mid,inside,label,el}=b;
+ const choices=inside?[mid-tw/2]:[left+w+6,left-tw-6].filter(l=>l>=3&&l+tw<width);
+ let i=0,l;
+ for(;i<=lanes.length;i++){
+ l=choices.find(v=>!lanes[i]?.some(([a,z])=>Math.max(v+tw,left+w)+9>a&&Math.min(v,left)<z+9));
+ if(l!==undefined)break;
+ }
+ l??=Math.max(0,Math.min(left,width-tw));
+ (lanes[i]??=[]).push([Math.min(l,left),Math.max(l+tw,left+w)]);
+ el.style.top=(y+29*i)+'px';label.style.left=l+'px';label.style.top=(y+29*i+(inside?0:2))+'px';
+ if(inside)label.style.color='white';else label.classList.add('out');
+ }
+ y+=lanes.length*29+3;
+ }
+ add(plot,'space').style.height=y-h+'px';axis(true);plot.style.height=y+h+'px';
+}
+for(const [name] of regions)$('region').add(new Option(name,name));
+$('region').onchange=e=>{view.scrollTop=offsets[e.target.value]||0;e.target.value=''};
+function resize(next){
+ const fraction=(view.scrollLeft+view.clientWidth/2)/plot.offsetWidth;
+ zoom=Math.max(1,Math.min(16,next));render();
+ view.scrollLeft=zoom===1?0:fraction*plot.offsetWidth-view.clientWidth/2;
+}
+$('plus').onclick=()=>resize(zoom*1.6);$('minus').onclick=()=>resize(zoom/1.6);$('fit').onclick=()=>resize(1);
+$('marks').onclick=()=>{$('marks').setAttribute('aria-pressed',show=!show);render()};
+if(!pins.length)$("marks").hidden=true;render();new ResizeObserver(render).observe(view);
+</script></html>
