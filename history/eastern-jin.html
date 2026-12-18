@@ -63,7 +63,7 @@ header{padding:7px 1%}
 <header><h1>东晋十六国　<small>公元 301—439 年</small></h1>
 <select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">传统纪年 · 君主选录 · 续表示延伸至439年以后</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">在位不足五年者择要列出 · “续”表示延至439年以后</span></footer>
 <script>
 // 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
 const regions=[
@@ -100,6 +100,13 @@ function add(parent,cls,x,y,w,text){
  if(x!=null)el.style.left=x+'px';if(y!=null)el.style.top=y+'px';if(w!=null)el.style.width=w+'px';
  if(text!=null)el.textContent=text;parent.append(el);return el;
 }
+// 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
+const exceptions={
+ '苻健':'建立前秦',
+ '司马绍':'主持平定王敦之乱',
+ '乞伏乾归':'复国后再度在位，前后两段合计超过五年',
+ '刘裕':'北伐灭南燕、后秦，代晋建宋'
+};
 function render(){
  const width=Math.max(745,view.clientWidth)*zoom,k=(width-66)/138,x=t=>33+(t-301)*k;
  plot.replaceChildren();plot.style.width=width+'px';
@@ -128,6 +135,7 @@ function render(){
  const left=end?x(start):x(start)-6,w=end?x(end)-left:12;
  const el=add(plot,'bar '+type,left,0,w);
  const notes={
+ ...exceptions,
 '东晋':'317年称晋王，318年称帝。403年桓玄篡位，404年晋室恢复，405年安帝回建康。',
 '司马睿':'按晋王起算，永昌元年闰十一月去世，公历已入323年。',
 '安帝复位':'司马德宗404年在江陵复位，405年回建康。义熙十四年十二月遇弑，公历已入419年。',
@@ -173,7 +181,8 @@ function render(){
  y+=30;
  for(const track of tracks){
  line(track.map(r=>[r]),'state');
- line(track.flatMap(r=>r[3].map(p=>[p,r[0]])),'reign');
+ const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ if(selected.length)line(selected,'reign');
  y+=4;
  }
  const lanes=[];
