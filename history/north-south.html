@@ -66,15 +66,14 @@ header{padding:7px 1%}
 <header><h1>南北朝　<small>公元 386—589 年</small></h1>
 <select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span><i class="life"></i>人物生平</span><span id="info">君主选录 · 悬停或点按查看纪年</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span><i class="life"></i>人物生平</span><span id="info">传统纪年 · 君主选录 · 悬停查看详情</span></footer>
 <script>
 // 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
 const regions=[
-["北方游牧",[[["柔然",402,555,[]]],[["高车国（阿伏至罗政权）",487,541,[]]]],[["柔然入侵",424,null],["太武帝北伐柔然",429,null],["柔然入侵",439,null],["太武帝大规模北伐柔然",449,null],["献文帝大破柔然",470,null],["孝文帝进攻柔然",492,null]]],
-["北朝",[[["拓跋北魏",386,534,[["道武帝拓跋珪",386,409],["明元帝拓跋嗣",409,423],["太武帝拓跋焘",423,452],["文成帝拓跋濬",452,465],["献文帝拓跋弘",465,471],["孝文帝元宏",471,499],["宣武帝元恪",499,515],["孝明帝元诩",515,528]]],["东魏",534,550,[]],["北齐",550,577,[["文宣帝高洋",550,559],["武成帝高湛",561,565],["后主高纬",565,577]]]],[["西魏",534,557,[]],["北周",557,581,[["明帝宇文毓",557,560],["武帝宇文邕",560,578]]]]],[["参合陂大胜后燕",395,null],["攻后燕并州",396,null],["攻取中山",397,null],["迁都平城·称帝",398,null],["柴壁大破后秦",402,null],["灭夏主力",427,428],["灭北燕",436,null],["灭北凉",439,null],["卢水胡盖吴起义",445,null],["推行均田制",485],["设三长制",486,null],["迁洛与孝文帝改革",493,499],["高欢",496,547,"life"],["宇文泰",507,556,"life"],["大乘之乱",515,517],["元叉政变",520,null],["六镇·河北大起义",523,529],["关中起义",524,531],["河阴之变",528,null],["尔朱氏专政",528,532],["高欢·宇文泰争霸",537,546],["颁布麟趾格",541,null],["编写北齐律",550,564],["西魏取江陵",554],["宇文护专政",557,572],["伐齐失利",564,null],["高湛太上皇执政",565,569],["斛律光被杀",572,null],["建德灭佛",574,null],["北周大举攻齐",575,577],["统一北方",577,null]]],
-["南朝",[[["刘宋",420,479,[["武帝刘裕",420,422],["文帝刘义隆",424,453],["孝武帝刘骏",453,464],["明帝刘彧",465,472],["顺帝刘准",477,479]]],["萧齐",479,502,[["高帝萧道成",479,482],["武帝萧赜",482,493],["明帝萧鸾",494,498],["和帝萧宝融",501,502]]],["萧梁",502,557,[["武帝萧衍",502,549],["孝元帝萧绎",552,554]]],["南陈",557,589,[["武帝陈霸先",557,559],["文帝陈蒨",559,566],["宣帝陈顼",569,582],["陈叔宝",582,589]]]]],[["元嘉之治",424,453],["宋齐宗室内争",440,502],["元嘉北伐·北魏南下",450,452],["齐魏淮北拉锯",479,482],["侯景之乱",548,552]]]
-];
-const pins=[[430,"元嘉北伐"],[497,"孝文南征"],[507,"钟离之战"],[529,"陈庆之入洛"],[553,"西魏取蜀"],[573,"太建北伐"]];
+["北方游牧",[[["柔然",402,555,[]]],[["高车国（约）",487,541,[]]]],[["柔然南下",424],["北魏大破柔然",429],["太武帝再征柔然",449],["高车脱离柔然",487],["突厥兴起·柔然败亡",552,555]]],
+["北朝",[[["北魏",386,534,[["道武帝拓跋珪",386,409],["明元帝拓跋嗣",409,423],["太武帝拓跋焘",423,452],["文成帝拓跋濬",452,465],["献文帝拓跋弘",465,471],["孝文帝元宏",471,499],["宣武帝元恪",499,515],["孝明帝元诩",515,528]]],["东魏",534,550,[["孝静帝元善见",534,550]]],["北齐",550,577,[["文宣帝高洋",550,559],["武成帝高湛",561,565],["后主高纬",565,577]]]],[["西魏",535,557,[["文帝元宝炬",535,551]]],["北周",557,581,[["明帝宇文毓",557,560],["武帝宇文邕",560,578]]]]],[["参合陂破后燕",395],["取并州与中山",396,397],["迁平城·称帝",398],["柴壁破后秦",402],["克统万城·俘赫连昌",427,428],["灭北燕",436],["盖吴起义",445,446],["冯太后第二次临朝",476,490],["均田制",485],["三长制",486],["迁洛与孝文帝改革",493,499],["高欢",496,547,"life"],["孝文帝南征",497,499],["宇文泰",507,556,"life"],["法庆大乘起义",515],["元叉政变",520],["六镇之乱与河北起兵",523,529],["河阴之变·尔朱荣掌权",528],["高欢起兵·击败尔朱氏",531,532],["高欢与宇文泰争霸",534,547],["沙苑之战",537],["东魏颁麟趾格",541],["东魏禅齐·高洋称帝",550],["西魏取蜀",553],["宇文护专政",557,572],["宇文周代西魏",557],["北齐颁律·洛阳之战",564],["周武帝诛宇文护·北齐杀斛律光",572],["北周灭佛",574],["北周攻齐",575,577],["杨坚代周建隋",581]]],
+["南朝",[[["刘宋",420,479,[["武帝刘裕",420,422],["文帝刘义隆",424,453],["孝武帝刘骏",453,464],["明帝刘彧",465,472],["顺帝刘准",477,479]]],["萧齐",479,502,[["高帝萧道成",479,482],["武帝萧赜",482,493],["明帝萧鸾",494,498],["和帝萧宝融",501,502]]],["萧梁",502,557,[["武帝萧衍",502,549],["孝元帝萧绎",552,554]]],["南陈",557,589,[["武帝陈霸先",557,559],["文帝陈蒨",559,566],["宣帝陈顼",569,582],["陈叔宝",582,589]]]]],[["刘裕代晋建宋",420],["元嘉之治",424,453],["第一次元嘉北伐",430],["元嘉北伐·北魏抵瓜步",450,451],["刘劭弑父·刘骏即位",453],["刘宋内战·淮北失守",466,469],["萧道成代宋建齐",479],["永明之治",483,493],["萧衍代齐建梁",502],["钟离之战",507],["陈庆之入洛",529],["侯景之乱",548,552],["西魏陷江陵·梁元帝遇害",554],["陈霸先代梁",557],["太建北伐",573],["陈太建北伐",573],["北周夺淮南",579]]]];
+const pins=[[439,"北魏统一北方"],[534,"北魏分裂"],[577,"北周灭齐"],[589,"隋灭陈"]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
 let zoom=1,show=true,offsets={},axisHeight;
 function add(parent,cls,x,y,w,text){
@@ -83,7 +82,7 @@ function add(parent,cls,x,y,w,text){
  if(text!=null)el.textContent=text;parent.append(el);return el;
 }
 // 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
-const exceptions={'武帝刘裕':'北伐灭南燕、后秦，代晋建宋','高帝萧道成':'代宋建齐','武帝陈霸先':'代梁建陈','惠宗建文':'削藩与靖难之役','钦宗赵桓':'靖康之变','中宗李显':'复位前后合计达到五年','睿宗李旦复辟':'两次在位合计超过五年'};
+const exceptions={"高车国（约）":"据阿伏至罗立国至东魏兴和年间覆亡，终年为约数","北魏分裂":"534年孝武帝西走，高欢立孝静帝。535年西魏文帝即位。","西魏":"按元宝炬于535年即位起算","高欢":"生卒年，东魏实际掌权者","宇文泰":"生卒年，西魏实际掌权者","前秦":"","武帝刘裕":"代晋建宋，开创刘宋","高帝萧道成":"代宋建齐","武帝陈霸先":"平定侯景余部，代梁建陈","北齐颁律·洛阳之战":"河清三年颁律，北周攻洛阳失利"};
 function render(){
  const width=Math.max(830,view.clientWidth)*zoom,k=(width-66)/203,x=t=>33+(t-386)*k;
  plot.replaceChildren();plot.style.width=width+'px';
@@ -105,7 +104,7 @@ function render(){
  }
  for(const {left,w,n,text} of labels){
  const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
- tag.style.fontSize='14px';
+ tag.style.fontSize='14px';tag.title=exceptions[name]||text;
  }
  }
  axis(false);let y=h;
@@ -116,27 +115,32 @@ function render(){
  const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
  el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
  el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
- const concise=type==='reign'&&false&&k<6?name.replace(/^(文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const concise=type==='reign'&&k<5?name.replace(/^(道武帝|明元帝|太武帝|献文帝|文成帝|孝文帝|宣武帝|孝明帝|文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
  const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
  return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
  }
  function line(entries,type){
  const bars=entries.map(([row,owner])=>bar(row,type,owner));
  const short=bars.filter(b=>!b.inside);
- // 按中心排序，标签保持顺序，先向右避让，再从右边界回推。
+ const stagger=short.length>4;
+ const rows=[[],[]];
+ short.forEach((b,i)=>{b.above=stagger&&i%2===0;rows[+b.above].push(b)});
+ if(stagger)y+=30;
+ for(const row of rows){
  let edge=3;
- for(const b of short){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ for(const b of row){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
  edge=width-3;
- for(const b of [...short].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ for(const b of [...row].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ }
  for(const b of bars){
  b.el.style.top=y+'px';
  const l=b.inside?b.mid-b.tw/2:b.pos;
- b.label.style.left=l+'px';b.label.style.top=(b.inside?y:y+34)+'px';
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:b.above?y-29:y+34)+'px';
  if(!b.inside){
  b.label.classList.add('out');
  const delta=l+b.tw/2-b.mid;
- const lead=add(plot,'leader',b.mid,y+26);
- lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan(delta/8)+'rad)';
+ const lead=add(plot,'leader',b.above?l+b.tw/2:b.mid,b.above?y-8:y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan((b.above?-delta:delta)/8)+'rad)';
  }
  }
  y+=short.length?59:29;
@@ -148,7 +152,13 @@ function render(){
  y+=30;
  for(const track of tracks){
  line(track.map(r=>[r]),'state');
- const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ const selected=[];
+ for(const [owner,,,people] of track)for(const [name,start,end] of people){
+ const prev=selected.at(-1);
+ if(prev&&prev[0][2]===start&&prev[0][0]===name.replace('（续）','')){
+ prev[0][2]=end;prev[0][0]=name;prev[1]+=' / '+owner;
+ }else if(end-start>=5||Object.hasOwn(exceptions,name))selected.push([[name,start,end],owner]);
+ }
  if(selected.length)line(selected,'reign');
  y+=4;
  }
