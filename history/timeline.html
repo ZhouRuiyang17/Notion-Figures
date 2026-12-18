@@ -34,11 +34,22 @@ a{color:inherit}#info{margin-left:auto}
 .sep{position:absolute;height:1px;background:#a0abb2}
 #axis{top:0}
 #info{font-size:12px}
+.scale{position:sticky;background:#fbfaf8;z-index:6;box-shadow:0 0 0 1px #d8d8d8}
+.scale .tick{bottom:auto;font-size:14px;line-height:20px;white-space:nowrap}
+.scale .major{color:#ae291c;font-weight:bold;font-size:15px}
+.state{background:#c0d2ea;border-color:#556f91}
+.reign{background:#c9e7d2;border-color:#448259}
+.period{background:#836747;border-color:#705232}
+.point,footer i.point{height:12px;width:12px;background:#d02f20;border:1px solid #a92416;transform:rotate(45deg) scale(.82);border-radius:1px}
+.bar.point{margin-top:7px;z-index:3}
+footer i.point{margin-right:7px}
+.mark{background:#cf3526;opacity:.85}
+@media print{.scale{position:relative}}
 </style>
 <header><h1>三国魏晋　<small>公元 196—316 年</small></h1>
 <button id="marks" aria-pressed="true">208 赤壁之战</button><button id="jing" aria-pressed="false">219 襄樊·渡江</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i style="background:white"></i>在位</span><span><i class="period"></i>本方事件与阶段</span><span><i style="width:3px;background:#e84421;border:0"></i>格局性事件</span><span id="info">按原表纪年 · 悬停查看年份</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span id="info">按原表纪年 · 悬停查看年份</span></footer>
 <script>
 // 名称、起年、止年（单年事件留空）、类型、可选说明
 const groups=[['曹魏 · 司马晋', [
@@ -72,8 +83,8 @@ const groups=[['曹魏 · 司马晋', [
 ['后主刘禅',223,263],
 ['七擒孟获',225,null,'period'],
 ['北伐争夺关陇',228,234,'period'],
-['姜维北伐❌',238,262,'period'],
-['邓艾奇袭灭蜀❌',264,null,'period']
+['姜维北伐',238,262,'period'],
+['邓艾奇袭灭蜀',264,null,'period']
 ]],['孙吴',[
 ['三伐黄祖',203,208,'period'],
 ['白衣渡江',219,null,'period'],
@@ -95,28 +106,31 @@ function item(parent,cls,x,y,w,text){
 function render(){
  const width=Math.max(720,view.clientWidth)*zoom,scale=(width-66)/120,x=year=>33+(year-196)*scale;
  plot.replaceChildren();plot.style.width=width+'px';
- const axis=item(plot,'axis',0);axis.id='axis';
- for(let yr=200;yr<=316;yr+=scale>45?1:scale>15?5:10){
- item(plot,'guide',x(yr));item(axis,'tick',x(yr),null,null,yr);
- }
  const pins=[];
  if(show)pins.push([208,'赤壁之战']);
  if(jing)pins.push([219,'襄樊·渡江']);
- axis.style.height=pins.length?'51px':'27px';
- for(const [yr,name] of pins){
- const line=item(plot,'mark',x(yr));line.style.top='50px';
- const tag=item(axis,'tick',x(yr),25,null,yr+' '+name);
- tag.style.cssText+=';white-space:nowrap;color:#ad3218;bottom:auto;font-weight:bold;transform:translateX('+(pins.length===1?'-50%':yr===208?'-80%':'-18%')+')';
+ const h=pins.length?58:27;
+ function axisAt(bottom){
+ const axis=item(plot,'scale',0);axis.style.height=h+'px';
+ axis.style[bottom?'bottom':'top']='0';
+ for(let yr=200;yr<=316;yr+=scale>45?1:scale>15?5:10){
+ if(!bottom)item(plot,'guide',x(yr));
+ item(axis,'tick',x(yr),bottom?3:h-24,null,yr);
  }
- let top=pins.length?60:36;
+ for(const [yr,name] of pins){
+ const tag=item(axis,'tick major',x(yr),bottom?h-23:2,null,yr+' '+name);
+ if(pins.length===2&&scale*11<102)tag.style.transform='translateX('+(yr===208?'-80%':'-18%')+')';
+ }
+ }
+ axisAt(false);
+ for(const [yr] of pins)item(plot,'mark',x(yr));
+ let top=h+8;
  for(const [group,rows] of groups){
- const color=['#bdc9da','#b9d6c5','#edd0b7'][groups.findIndex(g=>g[0]===group)];
- if(top>36)item(plot,'sep',0,top-6,width);
+ if(top>h+8)item(plot,'sep',0,top-6,width);
  item(plot,'group',9,top,null,group);
  const data=rows.filter(row=>!jing||!['襄樊之战','白衣渡江'].includes(row[0])).map(([name,start,end,type='',note])=>{
- const left=x(start),w=x(end??start+1)-left;
- const bar=item(plot,'bar '+type,left,0,w);
- if(type==='state')bar.style.background=color;
+ const left=end?x(start):x(start)-6,w=end?x(end)-left:12;
+ const bar=item(plot,'bar '+(!end?'point':type||'reign'),left,0,w);
  const tip=(end?start+'—'+end:start)+'年 · '+name+(note?'　'+note:'');
  bar.tabIndex=0;bar.title=tip;bar.setAttribute('aria-label',tip);
  bar.onmouseenter=bar.onfocus=bar.onclick=()=>$('info').textContent=tip;
@@ -166,7 +180,9 @@ function render(){
  }
  top=base+lanes.length*30+10;
  }
- plot.style.height=top+'px';
+ item(plot,'space',0,0).style.height=(top-h)+'px';
+ axisAt(true);
+ plot.style.height=(top+h)+'px';
 }
 function resize(k){
  const ratio=(view.scrollLeft+view.clientWidth/2)/plot.offsetWidth;
