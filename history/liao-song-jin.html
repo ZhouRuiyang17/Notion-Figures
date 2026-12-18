@@ -66,15 +66,14 @@ header{padding:7px 1%}
 <header><h1>辽宋金　<small>公元 960—1279 年</small></h1>
 <select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span><i class="life"></i>人物生平</span><span id="info">君主选录 · 悬停或点按查看纪年</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span><i class="life"></i>人物生平</span><span id="info">传统纪年 · 君主选录 · 悬停查看详情</span></footer>
 <script>
 // 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
 const regions=[
-["辽金夏",[[["辽（承前）",960,1125,[["辽圣宗",982,1031]]],["西辽",1125,1218,[]]],[["金",1115,1234,[["太祖阿骨打",1115,1123],["完颜亮",1149,1161]]]],[["夏国（称帝前）",990,1038,[]],["西夏",1038,1227,[]]]],[["阿骨打建金",1115,null],["金灭辽",1125],["迁都北京",1153,null],["蒙古灭西辽",1218],["蒙古灭西夏",1227],["蒙宋灭金",1234]]],
-["赵宋",[[["北宋",960,1127,[["宋太祖",960,976],["太宗赵炅",976,997],["真宗赵恒",997,1022],["仁宗赵祯",1022,1063],["英宗赵曙",1063,1067],["神宗赵顼",1067,1085],["哲宗赵煦",1085,1100],["徽宗赵佶",1100,1126],["钦宗赵桓",1126,1127]]],["南宋",1127,1279,[["高宗赵构",1127,1162],["孝宗赵昚",1162,1189],["光宗赵惇",1189,1194],["宁宗赵扩",1194,1224],["理宗赵昀",1224,1264],["度宗赵禥",1264,1274]]]]],[["范仲淹",989,1052,"life"],["欧阳修",1007,1072,"life"],["司马光",1019,1086,"life"],["王安石",1021,1086,"life"],["宋夏第一次交锋",1040,1042],["庆历新政",1043,1045],["嘉祐二年科举龙虎榜",1057,null],["宋夏拉锯",1064,1127],["王安石变法",1069,1085],["元祐更化",1086,1093],["秦桧",1091,1155,"life"],["岳飞",1103,1142,"life"],["韩侂胄",1152,1207,"life"],["史弥远",1164,1233,"life"],["庆元党禁",1195,1202],["端平更化",1234,1236],["元灭南宋",1279]]],
-["文人墨客",[],[["苏轼",1037,1101,"life"],["陆游",1125,1210,"life"],["朱熹",1130,1200,"life"],["辛弃疾",1140,1207,"life"]]]
-];
-const pins=[[1005,"澶渊之盟"],[1044,"辽夏战争"],[1127,"靖康之耻"],[1163,"隆兴北伐"],[1206,"开禧北伐"]];
+["辽夏金与蒙古",[[["辽（承前）",960,1125,[["辽穆宗（承前）",960,969],["辽景宗",969,982],["辽圣宗",982,1031],["辽兴宗",1031,1055],["辽道宗",1055,1101],["天祚帝",1101,1125]]],["西辽",1132,1218,[["耶律大石",1132,1143]]]],[["金",1115,1234,[["太祖阿骨打",1115,1123],["金太宗",1123,1135],["金熙宗",1135,1149],["完颜亮",1149,1161],["金世宗",1161,1189],["金章宗",1189,1208],["金宣宗",1213,1223],["金哀宗",1223,1234]]]],[["党项夏国（称帝前）",990,1038,[["李继迁",990,1004],["李德明",1004,1032],["元昊",1032,1038]]],["西夏",1038,1227,[["元昊",1038,1048],["夏毅宗",1048,1067],["夏惠宗",1067,1086],["夏崇宗",1086,1139],["夏仁宗",1139,1193]]]],[["蒙古",1206,1271,[["成吉思汗",1206,1227],["窝阔台",1229,1241],["蒙哥",1251,1259],["忽必烈",1260,1271]]],["元（续）",1271,1279,[["忽必烈（续）",1271,1279]]]]],[["李继迁受封夏国王",990],["元昊称帝·建西夏",1038],["辽夏河曲之战",1044],["阿骨打建金",1115],["耶律大石西走",1124],["卡特万之战",1141],["金迁都中都",1153],["蒙古建国",1206],["蒙古攻金",1211],["金迁汴京",1214],["蒙古灭西辽",1218],["蒙古灭西夏",1227],["忽必烈建元朝",1271]]],
+["赵宋",[[["北宋",960,1127,[["宋太祖",960,976],["太宗赵炅",976,997],["真宗赵恒",997,1022],["仁宗赵祯",1022,1063],["英宗赵曙",1063,1067],["神宗赵顼",1067,1085],["哲宗赵煦",1085,1100],["徽宗赵佶",1100,1125],["钦宗赵桓",1125,1127]]],["南宋",1127,1279,[["高宗赵构",1127,1162],["孝宗赵昚",1162,1189],["光宗赵惇",1189,1194],["宁宗赵扩",1194,1224],["理宗赵昀",1224,1264],["度宗赵禥",1264,1274]]]]],[["陈桥兵变",960],["北汉亡·高梁河之败",979],["雍熙北伐",986],["宋夏战争",1040,1044],["庆历新政",1043,1045],["庆历和议",1044],["嘉祐二年科举",1057],["王安石变法",1069,1076],["王安石再罢相",1076],["元丰改制",1080,1082],["元祐更化",1086,1093],["海上之盟",1120],["金交燕京于宋",1123],["金军两围汴京",1126],["岳飞北伐·郾城之战",1140],["绍兴和议",1141],["采石之战",1161],["隆兴北伐",1163],["隆兴和议",1164],["庆元党禁",1195,1202],["开禧北伐",1206,1207],["嘉定和议",1208],["端平更化·出兵三京",1234],["钓鱼城之战",1259],["襄樊之战",1267,1273],["临安陷落",1276]]],
+["人物生平",[],[["范仲淹",989,1052,"life"],["欧阳修",1007,1072,"life"],["司马光",1019,1086,"life"],["王安石",1021,1086,"life"],["苏轼",1037,1101,"life"],["秦桧",1091,1155,"life"],["岳飞",1103,1142,"life"],["陆游",1125,1210,"life"],["朱熹",1130,1200,"life"],["辛弃疾",1140,1207,"life"],["韩侂胄",1152,1207,"life"],["史弥远",1164,1233,"life"]]]];
+const pins=[[1004,"澶渊之盟"],[1125,"金灭辽"],[1127,"靖康之变·南宋立"],[1234,"蒙宋灭金"],[1279,"崖山·宋亡"]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
 let zoom=1,show=true,offsets={},axisHeight;
 function add(parent,cls,x,y,w,text){
@@ -83,7 +82,7 @@ function add(parent,cls,x,y,w,text){
  if(text!=null)el.textContent=text;parent.append(el);return el;
 }
 // 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
-const exceptions={'武帝刘裕':'北伐灭南燕、后秦，代晋建宋','高帝萧道成':'代宋建齐','武帝陈霸先':'代梁建陈','惠宗建文':'削藩与靖难之役','钦宗赵桓':'靖康之变','中宗李显':'复位前后合计达到五年','睿宗李旦复辟':'两次在位合计超过五年'};
+const exceptions={"钦宗赵桓":"宣和七年十二月即位，靖康之变时被俘","西辽":"1124年耶律大石出走，图以1132年称帝为起点","辽穆宗（承前）":"951年即位，图从960年起绘","元（续）":"延续至1368年北撤","忽必烈（续）":"在位至1294年","金哀宗":"元光二年十二月即位，换算公历已入1224年","党项夏国（称帝前）":"以990年辽封李继迁为夏国王起绘，1038年元昊称帝","澶渊之盟":"景德元年十二月，公历1005年初"};
 function render(){
  const width=Math.max(1000,view.clientWidth)*zoom,k=(width-66)/319,x=t=>33+(t-960)*k;
  plot.replaceChildren();plot.style.width=width+'px';
@@ -105,7 +104,7 @@ function render(){
  }
  for(const {left,w,n,text} of labels){
  const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
- tag.style.fontSize='14px';
+ tag.style.fontSize='14px';tag.title=exceptions[name]||text;
  }
  }
  axis(false);let y=h;
@@ -116,27 +115,32 @@ function render(){
  const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
  el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
  el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
- const concise=type==='reign'&&false&&k<6?name.replace(/^(文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const concise=type==='reign'&&false?name.replace(/^(道武帝|明元帝|太武帝|献文帝|文成帝|孝文帝|宣武帝|孝明帝|文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
  const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
  return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
  }
  function line(entries,type){
  const bars=entries.map(([row,owner])=>bar(row,type,owner));
  const short=bars.filter(b=>!b.inside);
- // 按中心排序，标签保持顺序，先向右避让，再从右边界回推。
+ const stagger=short.length>4;
+ const rows=[[],[]];
+ short.forEach((b,i)=>{b.above=stagger&&i%2===0;rows[+b.above].push(b)});
+ if(stagger)y+=30;
+ for(const row of rows){
  let edge=3;
- for(const b of short){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ for(const b of row){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
  edge=width-3;
- for(const b of [...short].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ for(const b of [...row].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ }
  for(const b of bars){
  b.el.style.top=y+'px';
  const l=b.inside?b.mid-b.tw/2:b.pos;
- b.label.style.left=l+'px';b.label.style.top=(b.inside?y:y+34)+'px';
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:b.above?y-29:y+34)+'px';
  if(!b.inside){
  b.label.classList.add('out');
  const delta=l+b.tw/2-b.mid;
- const lead=add(plot,'leader',b.mid,y+26);
- lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan(delta/8)+'rad)';
+ const lead=add(plot,'leader',b.above?l+b.tw/2:b.mid,b.above?y-8:y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan((b.above?-delta:delta)/8)+'rad)';
  }
  }
  y+=short.length?59:29;
@@ -148,7 +152,13 @@ function render(){
  y+=30;
  for(const track of tracks){
  line(track.map(r=>[r]),'state');
- const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ const selected=[];
+ for(const [owner,,,people] of track)for(const [name,start,end] of people){
+ const prev=selected.at(-1);
+ if(prev&&prev[0][2]===start&&prev[0][0]===name.replace('（续）','')){
+ prev[0][2]=end;prev[0][0]=name;prev[1]+=' / '+owner;
+ }else if(end-start>=5||Object.hasOwn(exceptions,name))selected.push([[name,start,end],owner]);
+ }
  if(selected.length)line(selected,'reign');
  y+=4;
  }
