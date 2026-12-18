@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>草原霸主更替图 · 秦汉至清</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:990px;padding:0 3%;color:#233f3a;background:#fbfaf5;font:17px/1.55 "Times New Roman",SimSun,serif}
+header{padding:25px 0 15px;border-bottom:2px solid #254e47}
+small,nav,footer,aside,button{font:14px/1.55 "Microsoft YaHei",sans-serif}
+small{letter-spacing:.18em;color:#98522e}
+h1{font-size:clamp(24px,4vw,36px);margin:5px 0;letter-spacing:.06em}
+p{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+a{color:#21665c;text-underline-offset:4px}
+nav a,button{border:1px solid #c2d0c9;color:#25594f;text-decoration:none;border-radius:4px;background:transparent;padding:4px 9px;cursor:pointer}
+nav a:hover,button:hover{background:#e0eee6}
+.grid{display:grid;grid-template-columns:1fr 29% 1fr;text-align:center;align-items:center}
+aside{position:sticky;top:0;background:#fbfaf5;z-index:3;letter-spacing:.15em;padding:11px 0;color:#42635c;border-bottom:1px solid #cdd8ce}
+section{scroll-margin-top:46px}
+h2{font-size:16px;margin:0;padding:6px 10px;color:#924723;background:#f2eadd;display:flex;gap:10px;align-items:center}
+h2 span{font-size:14px;font-weight:400}
+.row{position:relative;padding:14px 0;min-height:94px;break-inside:avoid}
+.row+.row{border-top:1px dotted #cbd5ca}
+.row:before{content:"";position:absolute;left:calc(50% - 2px);top:-1px;bottom:0;width:4px;background:#b56839}
+section:first-child .row:first-of-type:before{top:50%}
+section:last-child .row:last-of-type:before{bottom:50%}
+.row b{position:relative;background:#20564e;color:white;padding:9px 4px;border-radius:5px;font-size:1.22em;line-height:1.4}
+.row b:before{content:"";position:absolute;left:calc(50% - 6px);top:-7px;border:6px solid transparent;border-top:8px solid #b56839}
+section:first-child .row:first-of-type b:before{display:none}
+.row b span{display:block;font-size:14px;font-weight:400;color:#e1ede7}
+.row b.split{background:#f8edda;border:1px dashed #ad622d;color:#823d1b}
+.split span{color:#854921!important}
+.row div{position:relative;text-wrap:balance;overflow-wrap:anywhere}
+.left{margin-right:16%;color:#205a54}
+.right{margin-left:16%;color:#7b4226}
+svg{position:absolute;width:18%;height:12px;top:calc(50% - 6px);overflow:visible}
+.left svg{left:101%}.right svg{right:101%}
+footer{padding:16px 0 25px;border-top:2px solid #254e47;color:#46635e}
+summary{cursor:pointer}
+@media(max-width:580px){body{padding:0 2%}.grid{grid-template-columns:1fr 30% 1fr}.row b{font-size:1.02em}.row b span{font-size:13px}aside{letter-spacing:0}nav a,button{padding:3px 6px}}
+@media print{nav{display:none}aside{position:static}body{print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+<header>
+<small>历史图集　/　01　　秦汉至清</small>
+<h1>草原霸主更替图</h1>
+<p>沿中轴看蒙古高原的势力消长，横读各部的来源和去向。粗线表示先后次序，不代表血缘或连续统治。</p>
+<nav aria-label="跳转朝代"></nav>
+</header>
+<aside class="grid"><strong>来源与前身</strong><strong>草原主线 ↓</strong><strong>后续与去向</strong></aside>
+<main></main>
+<footer>
+<p>浅色框表示多方并立。年代为关键事件或约略时期，行距不代表时长。左右两栏仅列主要联系，空白表示从略。</p>
+<details><summary>读图说明与史料</summary>
+<p>薛延陀灭亡后至后突厥兴起前，唐朝曾在漠北设置羁縻府州。黠戛斯攻破回鹘汗国后，对蒙古高原的控制范围和时长仍有争议。辽亡后，金朝对草原的控制较为有限。末行以清朝整合蒙古各部收尾。</p>
+<p>史料选读　<a target="_blank" href="https://zh.wikisource.org/wiki/後漢書/卷90">后汉书·乌桓鲜卑列传</a>　<a target="_blank" href="https://zh.wikisource.org/wiki/魏書/卷103">魏书·高车等传</a>　<a target="_blank" href="https://zh.wikisource.org/wiki/舊唐書/卷199下">旧唐书·北狄传</a>　<a target="_blank" href="https://zh.wikisource.org/wiki/明史/卷328">明史·瓦剌传</a>　<a target="_blank" href="https://www.cambridge.org/core/books/abs/cambridge-history-of-inner-asia/mongol-age-in-eastern-inner-asia/FE258C8193E93E1803E2A899AC636D02">剑桥内亚史</a></p>
+</details>
+<a href="#" style="float:right">回到顶部 ↑</a>
+<a target="_blank" href="https://github.com/ZhouRuiyang17/Notion-Figures">源码与反馈 ↗</a>
+</footer>
+<script>
+// 每行依次为主线、时间提示、左栏、右栏。换行用 | 分隔。
+const eras=[
+["秦汉",[
+["匈奴","秦汉之际兴起","","南匈奴内附汉朝|北匈奴部分西迁、部分融入鲜卑"],
+["鲜卑","东汉后期强盛","东胡余部","多支南迁，融入中原"]]],
+["魏晋南北朝",[
+["草原诸部并立","鲜卑联盟瓦解后","",""],
+["柔然","5世纪至552年","","败于突厥，余部离散"],
+["突厥","552年建汗国","阿史那氏|曾受柔然统辖","西支形成西突厥|活动于西域和中亚"]]],
+["隋唐",[
+["东突厥","隋至630年","突厥东部","败于唐，部分内附|后有部众复国"],
+["薛延陀","7世纪前半叶","铁勒诸部之一","646年败于唐与回纥等部"],
+["后突厥","682年复国","东突厥旧部","被回纥、拔悉密、葛逻禄等部推翻"],
+["回鹘","744年建国","丁零、高车与铁勒有历史联系|铁勒中的回纥后改称回鹘","部分西迁|甘州回鹘、高昌回鹘"],
+["黠戛斯","840年攻破回鹘汗国","叶尼塞河上游","在漠北的控制程度有争议"]]],
+["五代至宋辽金元",[
+["契丹（辽）","10世纪至1125年","西辽河流域|契丹诸部","耶律大石率部西迁|建立西辽"],
+["草原诸部并立","辽亡后至1206年","","蒙古、克烈、乃蛮等部相继卷入统一战争"],
+["蒙古","1206年建国","室韦中的蒙兀室韦|是蒙古族重要先民之一","大蒙古国扩张后|形成元朝及四大汗国"]]],
+["明清",[
+["北元","1368年北撤","元朝皇室退回草原","大汗权威逐渐衰落"],
+["蒙古诸部并立","明代分合交替","东蒙古（鞑靼）|西蒙古（瓦剌）","瓦剌后称卫拉特|包括准噶尔、土尔扈特等部"],
+["清朝整合草原","17至18世纪","女真诸部 → 满洲|后金 → 清","漠南、漠北相继归附|清平定准噶尔，部分土尔扈特东归"]]]
+];
+const arrow='<svg aria-hidden="true" viewBox="0 0 40 12" preserveAspectRatio="none"><path d="M0 6H36" stroke="currentColor" stroke-dasharray="3 3"/><path d="M32 2L40 6L32 10" fill="currentColor"/></svg>';
+const nav=document.querySelector('nav');
+function branch(side,s){return '<div class="'+side+'">'+(s?s.replaceAll('|','<br>')+arrow:'')+'</div>'}
+eras.forEach(([era,rows],i)=>{
+ const id='era'+i;
+ nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+era+'</a>');
+ const section=document.createElement('section');
+ section.id=id;
+ section.innerHTML='<h2><span>0'+(i+1)+'</span>'+era+'</h2>';
+ for(const [name,date,left,right] of rows){
+ section.insertAdjacentHTML('beforeend','<div class="row grid">'+branch('left',left)+'<b class="'+(name.includes('并立')?'split':'')+'">'+name+'<span>'+date+'</span></b>'+branch('right',right)+'</div>');
+ }
+ document.querySelector('main').append(section);
+});
+for(const delta of [-1,1]){
+ const btn=document.createElement('button');
+ btn.textContent=delta<0?'字−':'字＋';
+ btn.onclick=()=>document.body.style.fontSize=Math.min(23,Math.max(16,parseInt(getComputedStyle(document.body).fontSize)+delta))+'px';
+ nav.append(btn);
+}
+// 在线嵌入时检测页面版本。网络故障时保留当前图。
+if(location.protocol==='https:'){
+ const version=document.lastModified;
+ setInterval(async()=>{
+ if(document.hidden)return;
+ try{
+ const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});
+ const stamp=r.headers.get('last-modified');
+ if(r.ok&&stamp&&Date.parse(stamp)>Date.parse(version)) location.replace(location.pathname+'?v='+Date.parse(stamp)+location.hash);
+ }catch{}
+ },60000);
+}
+</script>
+</html>
+
