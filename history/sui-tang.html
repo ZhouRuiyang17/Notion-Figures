@@ -66,14 +66,13 @@ header{padding:7px 1%}
 <header><h1>隋唐　<small>公元 581—907 年</small></h1>
 <select id="region" aria-label="跳转分区"><option value="">跳转分区</option></select><button id="marks" aria-pressed="true">大事标线</button><button id="minus" aria-label="缩小时间轴">−</button><button id="fit">全览</button><button id="plus" aria-label="放大时间轴">＋</button></header>
 <div id="view" tabindex="0" aria-label="年表，可横向滚动"><div id="plot"></div></div>
-<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span><i class="life"></i>人物生平</span><span id="info">君主选录 · 悬停或点按查看纪年</span></footer>
+<footer><span><i class="state"></i>政权</span><span><i class="reign"></i>在位</span><span><i class="period"></i>持续事件</span><span><i class="point"></i>单年事件</span><span><i style="width:3px;background:#cf3526;border:0"></i>格局性大事</span><span><i class="life"></i>人物生平</span><span id="info">传统纪年 · 君主选录 · 悬停查看详情</span></footer>
 <script>
 // 政权、起止年、在位者选录。每一组 tracks 内的政权共用一对横轨。
 const regions=[
-["隋唐",[[["隋朝",581,618,[["文帝杨坚",581,604],["炀帝杨广",604,618]]],["唐",618,690,[["高祖李渊",618,626],["太宗李世民",626,649],["高宗李治",649,683],["中宗李显",684,684],["睿宗李旦",684,690]]],["武周",690,705,[["武则天",690,705]]],["唐复国",705,907,[["中宗李显复辟",705,710],["睿宗李旦复辟",710,712],["玄宗李隆基",712,756],["肃宗李亨",756,762],["代宗李豫",762,779],["德宗李适",779,805],["顺宗李诵",805,805],["宪宗李纯",805,820],["穆宗李恒",820,824],["敬宗李湛",824,826],["文宗李昂",826,840],["武宗李炎",840,846],["宣宗李忱",846,859],["懿宗李漼",859,873],["僖宗李儇",873,888],["昭宗李晔",888,904],["哀帝李柷",904,907]]]]],[["隋分化突厥",583,null],["灭陈",588,589],["大兴土木",605,610],["三征高句丽",612,614],["玄武门之变",626,null],["韦后专政",705,710],["太平公主乱政",711,713],["李林甫执政",734,752],["安史之乱",755,763],["两税法改革",780,null],["永贞革新",805],["元和中兴",806,820],["甘露之变",835,null],["会昌中兴",841,846],["平泽潞之乱",843,844],["大中之治",847,859],["朱温",852,912,"life"],["李克用",856,908,"life"],["唐末农民大起义",859,884],["黄巢起义",875,884],["李克用争河中节度使",895,null],["李茂贞攻长安",896,null],["朱温占关中中原把朝政",901,907],["崔胤联朱温杀宦",903,null]]],
-["文人墨客",[],[["李白",701,762,"life"],["颜真卿",709,785,"life"],["杜甫",712,770,"life"],["韩愈",768,824,"life"],["刘禹锡",772,842,"life"],["白居易",772,846,"life"],["柳宗元",773,819,"life"],["元稹",779,831,"life"],["李贺",790,816,"life"],["杜牧",803,852,"life"],["李商隐",813,858,"life"]]]
-];
-const pins=[[755,"安史之乱起"],[763,"安史之乱平"],[783,"泾原兵变"]];
+["隋唐",[[["隋朝",581,618,[["文帝杨坚",581,604],["炀帝杨广",604,618]]],["唐",618,690,[["高祖李渊",618,626],["太宗李世民",626,649],["高宗李治",649,683],["中宗李显",683,684],["睿宗李旦",684,690]]],["武周",690,705,[["武则天",690,705]]],["唐复国",705,907,[["中宗李显复辟",705,710],["睿宗李旦复辟",710,712],["玄宗李隆基",712,756],["肃宗李亨",756,762],["代宗李豫",762,779],["德宗李适",779,805],["顺宗李诵",805,805],["宪宗李纯",805,820],["穆宗李恒",820,824],["敬宗李湛",824,826],["文宗李昂",826,840],["武宗李炎",840,846],["宣宗李忱",846,859],["懿宗李漼",859,873],["僖宗李儇",873,888],["昭宗李晔",888,904],["哀帝李柷",904,907]]]]],[["隋建国",581],["开皇之治",581,600],["大运河开凿",605,610],["隋末起义",611,618],["三征高句丽",612,614],["李渊太原起兵",617],["唐平东都·擒窦建德",621],["玄武门之变·太宗即位",626],["贞观之治",627,649],["唐灭东突厥",630],["安西都护府设立",640],["文成公主入吐蕃",641],["唐灭西突厥",657],["唐与新罗灭高句丽",668],["武后临朝",684,690],["武则天称帝",690],["神龙政变·唐复国",705],["唐隆政变·睿宗复位",710],["开元之治",713,741],["李林甫为相",734,752],["怛罗斯之战",751],["安史之乱",755,763],["马嵬之变·肃宗即位",756],["河朔三镇割据",763,907],["两税法",780],["建中削藩",781,784],["泾原兵变",783],["永贞革新",805],["元和中兴",806,820],["平淮西",817],["甘露之变",835],["会昌中兴",841,846],["平泽潞之乱",843,844],["会昌灭佛",845],["大中之治",847,859],["朱温",852,912,"life"],["李克用",856,908,"life"],["庞勋起义",868,869],["黄巢起义",875,884],["黄巢入长安",880],["李克用助唐收复长安",883],["朱温与李克用争霸",884,907],["朱温诛宦官",903],["朱温逼迁洛阳·昭宗遇弑",904]]],
+["文人墨客",[],[["李白",701,762,"life"],["颜真卿",709,785,"life"],["杜甫",712,770,"life"],["韩愈",768,824,"life"],["刘禹锡",772,842,"life"],["白居易",772,846,"life"],["柳宗元",773,819,"life"],["元稹",779,831,"life"],["李贺",790,816,"life"],["杜牧",803,852,"life"],["李商隐",813,858,"life"]]]];
+const pins=[[589,"隋灭陈"],[618,"隋亡唐兴"],[755,"安史之乱起"],[763,"乱平·吐蕃陷长安"],[907,"朱温代唐"]];
 const $=id=>document.getElementById(id),plot=$('plot'),view=$('view');
 let zoom=1,show=true,offsets={},axisHeight;
 function add(parent,cls,x,y,w,text){
@@ -82,7 +81,7 @@ function add(parent,cls,x,y,w,text){
  if(text!=null)el.textContent=text;parent.append(el);return el;
 }
 // 年表按终年减起年筛选。短任期只展示对政局有突出影响者，保留原始数据。
-const exceptions={'武帝刘裕':'北伐灭南燕、后秦，代晋建宋','高帝萧道成':'代宋建齐','武帝陈霸先':'代梁建陈','惠宗建文':'削藩与靖难之役','钦宗赵桓':'靖康之变','中宗李显':'复位前后合计达到五年','睿宗李旦复辟':'两次在位合计超过五年'};
+const exceptions={"中宗李显":"按弘道元年十二月即位起算，两次在位合计逾五年","睿宗李旦复辟":"两次任期合计超过五年","安史之乱":"755年起兵，763年史朝义败亡","李林甫为相":"734年入相，天宝十一载十一月卒","唐复国":"705年神龙政变后恢复唐国号","朱温与李克用争霸":"以884年上源驿事件起算，907年朱温建梁后两家继续争战"};
 function render(){
  const width=Math.max(1070,view.clientWidth)*zoom,k=(width-66)/326,x=t=>33+(t-581)*k;
  plot.replaceChildren();plot.style.width=width+'px';
@@ -104,7 +103,7 @@ function render(){
  }
  for(const {left,w,n,text} of labels){
  const tag=add(a,'tick major',left+w/2,bottom?30+n*24:h-50-n*24,null,text);
- tag.style.fontSize='14px';
+ tag.style.fontSize='14px';tag.title=exceptions[name]||text;
  }
  }
  axis(false);let y=h;
@@ -115,27 +114,32 @@ function render(){
  const title=(end?start+'—'+end:start)+'年 · '+(owner?owner+' · ':'')+name+(notes[name]?' · '+notes[name]:'');
  el.title=title;el.tabIndex=0;el.setAttribute('aria-label',title);
  el.onfocus=el.onclick=el.onmouseenter=()=>{$('info').textContent=title.split(' · ').slice(0,3).join(' · ')};
- const concise=type==='reign'&&true&&k<6?name.replace(/^(文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
+ const concise=type==='reign'&&true&&k<6?name.replace(/^(道武帝|明元帝|太武帝|献文帝|文成帝|孝文帝|宣武帝|孝明帝|文帝|炀帝|高祖|太宗|高宗|中宗|睿宗|玄宗|肃宗|代宗|德宗|宪宗|穆宗|敬宗|文宗|武宗|宣宗|懿宗|僖宗|昭宗)/,'').replace('复辟','复位'):name;
  const label=add(plot,'label',0,0,null,concise),tw=label.offsetWidth;
  return {left,w,tw,label,el,mid:left+w/2,inside:w>=tw+4};
  }
  function line(entries,type){
  const bars=entries.map(([row,owner])=>bar(row,type,owner));
  const short=bars.filter(b=>!b.inside);
- // 按中心排序，标签保持顺序，先向右避让，再从右边界回推。
+ const stagger=short.length>4;
+ const rows=[[],[]];
+ short.forEach((b,i)=>{b.above=stagger&&i%2===0;rows[+b.above].push(b)});
+ if(stagger)y+=30;
+ for(const row of rows){
  let edge=3;
- for(const b of short){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
+ for(const b of row){b.pos=Math.max(edge,b.mid-b.tw/2);edge=b.pos+b.tw+8}
  edge=width-3;
- for(const b of [...short].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ for(const b of [...row].reverse()){b.pos=Math.min(edge-b.tw,b.pos);edge=b.pos-8}
+ }
  for(const b of bars){
  b.el.style.top=y+'px';
  const l=b.inside?b.mid-b.tw/2:b.pos;
- b.label.style.left=l+'px';b.label.style.top=(b.inside?y:y+34)+'px';
+ b.label.style.left=l+'px';b.label.style.top=(b.inside?y:b.above?y-29:y+34)+'px';
  if(!b.inside){
  b.label.classList.add('out');
  const delta=l+b.tw/2-b.mid;
- const lead=add(plot,'leader',b.mid,y+26);
- lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan(delta/8)+'rad)';
+ const lead=add(plot,'leader',b.above?l+b.tw/2:b.mid,b.above?y-8:y+26);
+ lead.style.cssText+=';height:8px;transform-origin:top;transform:skewX('+Math.atan((b.above?-delta:delta)/8)+'rad)';
  }
  }
  y+=short.length?59:29;
@@ -147,7 +151,13 @@ function render(){
  y+=30;
  for(const track of tracks){
  line(track.map(r=>[r]),'state');
- const selected=track.flatMap(r=>r[3].filter(([name,start,end])=>end-start>=5||Object.hasOwn(exceptions,name)).map(p=>[p,r[0]]));
+ const selected=[];
+ for(const [owner,,,people] of track)for(const [name,start,end] of people){
+ const prev=selected.at(-1);
+ if(prev&&prev[0][2]===start&&prev[0][0]===name.replace('（续）','')){
+ prev[0][2]=end;prev[0][0]=name;prev[1]+=' / '+owner;
+ }else if(end-start>=5||Object.hasOwn(exceptions,name))selected.push([[name,start,end],owner]);
+ }
  if(selected.length)line(selected,'reign');
  y+=4;
  }
