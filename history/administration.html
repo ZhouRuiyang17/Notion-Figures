@@ -38,87 +38,114 @@ footer{padding:15px 0 30px}summary{cursor:pointer;font-weight:bold}details{margi
 @media(max-width:740px){body{padding:0 8px}nav a,button{padding:4px 6px}.wrap{max-height:calc(100dvh - 210px)}}
 @media print{.wrap{max-height:none;overflow:visible}nav{display:none}aside{position:static}.grid{break-inside:avoid}body{print-color-adjust:exact}}
 .period{font-size:14px;text-align:center;letter-spacing:.15em;background:#ffffffa0}.period:not(:first-child){margin-top:auto}.card .note{padding-bottom:3px}
+
+body{max-width:1530px;padding:0 1.5%;--gap:clamp(7px,1vw,16px);--rail:94px}
+header{padding:14px 0 10px}h1{margin:1px 0;font-size:clamp(21px,2.3vw,31px)}
+.grid{grid-template-columns:var(--rail) repeat(6,minmax(0,1fr))}
+#chart{min-width:970px}
+.wrap{max-height:calc(100dvh - 185px);overscroll-behavior-x:contain}
+.major{--dark:#704467;--line:#ac819f;--bg:#f8eff6}
+.between{--dark:#386865;--line:#80a6a3;--bg:#edf6f6}
+.sub{--dark:#576082;--line:#a1a6c2;--bg:#f1f1f9}
+aside{padding:5px 0 9px;z-index:6}
+aside b{font-size:16px;letter-spacing:.04em}
+.era,aside b:first-child{position:sticky;left:0;background:var(--paper);z-index:3;box-shadow:5px 0 var(--paper)}
+.era b{font-size:16px}.era span{font-size:12px}
+.card{padding:6px 5px;text-align:center;min-height:62px}
+.card.military{border:4px double var(--line)}
+.pair{display:flex;flex-direction:column;gap:3px;padding:5px 0;line-height:1.28}
+.pair b,.pair span{max-width:100%;text-wrap:balance}
+.pair span{font-size:.96em}
+.gap{background:linear-gradient(#daddd5,#daddd5) center/14px 1px no-repeat}
+.arrival:before{top:3px}.end:after{border:0;width:10px;height:2px;background:var(--dark);bottom:4px}
+.why{font-size:13px;line-height:1.5;padding:3px 4px}
+.arrow{padding:16px 0 22px}
+.key{display:flex;flex-wrap:wrap;gap:5px 18px;align-items:center;color:#465755;font:13px/1.5 "Microsoft YaHei",sans-serif}
+.key span:before{content:"";display:inline-block;width:17px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid #386865;border-radius:3px}
+.key span:nth-child(2):before{border-style:dashed}
+.key span:nth-child(3):before{border:3px double #704467;height:9px}
+nav{margin-top:7px}nav button.active{background:#244943;color:white}
+@media(max-width:985px){#chart{min-width:955px}body{--rail:80px}.wrap{max-height:calc(100dvh - 225px)}.key{gap:4px 10px}}
+@media(max-width:580px){.wrap{max-height:65dvh}nav button{font-size:13px;padding:3px 6px}header{padding-top:6px}.key{font-size:12px}}
+@media print{@page{size:A3 landscape}.wrap{max-height:none;overflow:visible}}
 </style>
 <header><small>制度史　/　秦至清</small><h1>地方行政区划与长官演变</h1>
-<p>纵读同一层级的变迁，横看同一时期的官制。框内左为区划，右为对应长官。箭头中间说明变化缘由，空箭头表示所列制度大体沿用。</p>
-<nav></nav></header>
-<div class="wrap" tabindex="0" aria-label="历代行政区划纵向对照图"><div id="chart">
-<aside class="grid"><b>时代</b><b class="high">省级</b><b class="mid">市级</b><b class="low">县级</b></aside>
+<div class="key"><span>常规政区</span><span>监察或派出机构</span><span>跨区军政统辖</span>框内上为区划或机构，下为长官。短横表示该时期未列此层。</div>
+<nav aria-label="朝代跳转和字号"></nav></header>
+<div class="wrap" tabindex="0" aria-label="六列演变图，窄屏可横向滚动"><div id="chart">
+<aside class="grid"><b>时代</b><b class="major">超省级</b><b class="high">省级</b><b class="between">省市之间</b><b class="mid">市级</b><b class="sub">市县之间</b><b class="low">县级</b></aside>
 <div id="rows"></div></div></div>
-<footer><p>三级按功能类比。市级指统县层，秦郡、隋州都曾直接隶属中央。虚框表示未设或以监察为主。官名按各期常制选列，省略京畿及边疆特例。</p>
-<details open><summary>几个容易混淆的地方</summary>
-<p>州的位置会变。隋初撤掉州、郡、县中的郡，州直接管县，所以原来在省级栏的州移到了市级栏。唐代的道和宋代的路也不能直接等同于现代省政府。</p>
-<p>宋、辽、金同时期分列在同一行，分别选取典型制度。辽仅列南面官所辖地区，金列总管府路。三者之间没有先后继承关系。</p>
-<p>元代的路可领府、州、县，府州也可能直隶行省。中栏压缩展示多个层次。明清的道多为省府之间的分巡、分守层次。清代总督可跨省，未作一省一长官处理。</p>
-</details>
-<details><summary>史料与延伸阅读</summary><p id="refs"></p></details></footer>
+<footer>
+<details open><summary>读图说明</summary>
+<p>沿同一列从上往下看。箭头中间写变化缘由，未标字表示所列制度大致延续。短横处起止表示新设、撤销或退出本图所列常制。六列按管理范围近似对照，不能串成六级隶属链。</p>
+<p>省级、市级是现代参照。秦郡、隋州都曾直接隶属中央。宋辽金同一时期并列，辽仅列南面官系统的例子。部分时期仅举代表性官制，京畿、边疆及特殊辖区从略。</p>
+<p>元代既有路领府州，也有路直接领县、府州直隶行省。明代莒州隶青州府，又领日照等县；不领县的属州则更接近县级。清初有明制遗存，图中取清代中后期常制。</p>
+<p>总督和巡抚都能向皇帝奏报。两江总督统辖江、皖、赣，四川总督则主要管一省。河道总督专管河工，漕运总督专管漕运，都不能当作各省共同的行政上级。</p></details>
+<details><summary>史料与延伸阅读</summary><p id="refs"></p></details>
+</footer>
 <script>
-// 记录依次为朝代、时点、三栏内容、上方三段箭头的文字。每对职名以 / 分隔。
-const absent='未设#郡或州直接隶属中央';
-const qin='大县/县令|小县/县长#秦汉一般以万户为界';
-const han='郡/太守|王国/相';
-const county='县/县令';
+// 数据按时代排列。每格以 / 分开区划和对应官职，| 分隔多组，# 后为说明。
+// ~ 表示监察或派出，* 表示跨区统辖。最后一组文字对应六条竖线。
+const none='未设#郡或州直接隶属中央',qin='大县/县令|小县/县长#以万户为界',han='郡/太守|王国/相',county='县/县令',tang='州/刺史|府/府尹',ming='府/知府|直隶州/知州',local='县/知县|不领县属州/知州',wing='领县属州/知州#例如青州府属莒州';
 const rows=[
-['秦','前221年',absent,'郡/郡守',qin],
-['西汉','汉初',absent,'郡/郡守|王国/丞相#王国初期另设内史治民',qin,['','分封诸侯王，郡国并行','']],
-['西汉','武帝以后','~州部/刺史#奉诏巡察郡国','郡/太守|王国/相#绥和元年起，王国相直接治民',qin,['前106年，增设刺史分区监察','景帝改官名，削弱王国自治','']],
-['东汉','前中期','~州/刺史#以监察为主',han,qin,['光武帝恢复刺史制，仍以监察为主','','']],
-['东汉末','188年起','州（置牧）/州牧|州（置刺史）/刺史',han,qin,['为加强地方平乱能力，部分州改置州牧，掌军政','','']],
-['魏晋南北朝','常见制度','州/刺史#部分兼都督，掌军务','郡/太守','大县/县令|小县/县长#各朝分等标准有别',['州成为常设地方行政层','','']],
-['隋文帝','583年',absent,'州/刺史',county,['州郡过多，开皇三年废郡，州下移','去掉中间一层，州刺史直接统县','隋按县等定品秩，通称县令']],
-['隋炀帝','607年',absent,'郡/太守',county,['','大业改制，改州为郡，恢复太守官名','']],
-['唐前期','627年起','~道/无常设长官#初分十道，按需遣使','州/刺史',county,['按山川形势划十道，便利分区巡察','唐初改郡为州，太守改称刺史','']],
-['唐玄宗','733年起','~道/采访使#十五道，重在监察','州/刺史|京府/府尹',county,['加强常态监察，分十五道置采访使','京畿地位特殊，开元初增置京府','']],
-['唐代','742—758年','~道/采访使#采访制度后期有调整','郡/太守|京府/府尹',county,['','天宝元年复古，州改郡、刺史改太守','']],
-['唐中后期','安史之乱后','道（民政）/观察使|方镇（军政）/节度使#节度使常兼观察使','州/刺史|府/府尹',county,['战时军权集中，观察使逐渐兼理地方政务','758年恢复州和刺史，府制保留','']],
-['五代','中原政权','方镇/节度使#地方军镇势力延续','州/刺史|府/府尹',county,['沿袭唐末藩镇格局，节镇掌军政','','']],
-['宋辽金','同期对照','路（财赋）/转运使|路（司法）/提点刑狱公事|路（军政）/安抚使|路（常平）/提举常平公事#各司分掌，辖区未必重合','府/知府|州/知州|军/知军|监/知监','县/知县|县/县令#依任官身份区分，非两职并设',['收藩镇权，分设诸司互相制衡','中央派官主持州府，部分军、监也统县','朝廷遣官知县事，县令名目并存']],
-['辽、金','与宋并立','辽·京道/无统一行政长官|金·总管府路/都总管','辽·刺史州/刺史|金·刺史州/刺史','辽·县/县令|金·县/县令',['同期对照 · 辽分五京，金按路分区','同期对照 · 沿用部分唐制','同期对照 · 县令治县']],
-['元','多级复合制','行中书省/平章政事#长官之一，另有丞相、左右丞等','路/总管|散府/知府|州/知州#另设达鲁花赤，府州有时隶路','县/县尹|县（监临）/达鲁花赤',['疆域扩大，中书省派出机关逐步常设','元设行省统辖诸路，府州隶属不一','县设达鲁花赤与县尹共同治事']],
-['明前期','1376年起','布政使司/布政使#民政、财政归布政使，另设按察司、都司','府/知府|直隶州/知州','县/知县|属州/知州',['防止地方权力过重，改行省为三司分治','废路改府，直隶州与府并列','撤达鲁花赤，县尹改称知县']],
-['明中后期','巡抚渐常设','巡抚辖区/巡抚|布政使司/布政使#巡抚辖区与省界不尽相同','府/知府|直隶州/知州','县/知县|属州/知州',['为协调三司、应对军务，巡抚由临时差遣走向常驻','','']],
-['清','内地常制','省/巡抚|省（民财）/布政使#部分省由总督兼管巡抚事务','府/知府|直隶州/知州|直隶厅（例）/同知','县/知县|散州/知州|散厅（例）/通判',['督抚制度定型，巡抚主持一省政务','增设直隶厅，直接隶省，地位近府','厅按隶属分级，同知、通判均可任厅官']]
+['秦','前221年','',none,'','郡/郡守','',qin],
+['西汉','汉初','',none,'','郡/郡守|王国/丞相#王国另有内史治民','',qin,['','','','分封诸侯，郡国并行','','']],
+['西汉','武帝以后','','~州部/部刺史#奉诏巡察郡国','','郡/太守|王国/相#成帝末相始直接治民','',qin,['','前106年，设部刺史监察郡国','','景帝改官名，削弱王国自治','','']],
+['东汉','前中期','','~州/刺史#重在监察','',han,'',qin,['','光武帝恢复刺史制','','','','']],
+['东汉末','188年起','','州（置牧）/州牧|州（置刺史）/刺史','',han,'',qin,['','为平乱，部分州改置州牧掌军政','','','','']],
+['魏晋南北朝','各地有别','*跨州都督区/都督诸州军事|北朝行台（例）/行台尚书令','州/刺史#常有兼领军职者','','郡/太守','','大县/县令|小县/县长#各朝分等标准有别',['跨州用兵须统一指挥，北朝也派行台统筹军政','州成为常设行政层','','以普通郡为例，太守受州节制','','']],
+['隋文帝','开皇年间','*河北道行台/行台尚书令#驻并州，属隋初特设',none,'','州/刺史','',county,['隋初镇守要地，沿用行台','州郡过密，583年罢郡，州下移','','省去郡一级，州直接管县','','按县等定官品，通称县令']],
+['隋炀帝','607年','',none,'','郡/太守','',county,['统一后收权，行台退出常制','','','大业改制，改州为郡，复称太守','','']],
+['唐前期','627年起','','~道/无常设长官#初分十道，按需遣使','','州/刺史','',county,['','按山川分道，便于巡察','','唐初恢复州和刺史','','']],
+['唐玄宗','733年起','','~道/采访使#十五道','','州/刺史|京府/府尹','',county,['','加强常态监察，分十五道置采访使','','因京畿地位特殊，开元初增设京府','','']],
+['唐代','742—758年','','~道/采访使#后期职名有调整','','郡/太守|京府/府尹','',county,['','','','天宝元年复古，州改郡、刺史改太守','','']],
+['唐中后期','安史之乱后','','道（民政）/观察使|方镇（军政）/节度使#节度使常兼观察使','',tang,'',county,['','战时军权集中，观察使渐管民政','','758年复称州、刺史，保留府制','','']],
+['五代','中原政权','','方镇/节度使','',tang,'',county,['','承袭唐末藩镇体制，军镇掌政','','','','']],
+['宋辽金','同期对照','*南宋川陕辖区/川陕宣抚处置使#抗金时特派张浚','路（财赋）/转运使|路（司法）/提点刑狱公事|路（军政）/安抚使|路（常平）/提举常平公事#分司治事，辖区不尽重合','','府/知府|州/知州|军/知军|监/知监','','县/知县|县/县令#因任官身份而异',['抗金需跨路调度，特设宣抚使','宋收藩镇权，设路分掌财赋与军政','','中央差官主政，部分军、监也领县','','朝廷遣官知县事，县令并存']],
+['元','多级复合制','','行中书省/平章政事#长官之一，另有丞相等','路/总管|宣慰司辖区/宣慰使#宣慰司仅部分地区设置','散府/知府|直隶州（例）/知州','府属领县州/知州','县/县尹|县（监临）/达鲁花赤',['战时特派，军务结束后撤销','疆域扩大，行省由派出机关渐成常制','行省统路，部分地区另设宣慰司传达政令','府、州隶属多样，有的直接管县','部分府领州、州又领县','县尹治民，另置达鲁花赤监临']],
+['明前期','1376年起','','布政使司/布政使#分掌民政与财政','~分巡区（初制）/按察司佥事',ming,wing,local,['','分散行省权力，三司分治','废路后，按察司分区监察府州县','改路为府，直隶州与府并列','部分属州沿旧制继续领县','罢达鲁花赤，改县尹为知县']],
+['明中后期','因事设官','*两广辖区/两广总督|陕西三边辖区/三边总督#三边为跨镇统军例','巡抚辖区/巡抚|布政使司/布政使','~分守道（例）/布政司参政|分巡道（例）/按察司副使|兵备道（例）/整饬兵备副使',ming,wing,local,['边防和剿乱须协调数省、数镇','协调三司与军务，巡抚逐渐常驻','因地分守、分巡，边防要地另整饬兵备','','','']],
+['清','中后期常制','*两江辖区/两江总督|湖广辖区/湖广总督|两广辖区/两广总督#列跨省地方总督为例','省/巡抚|省（民财）/布政使#有总督兼管巡抚事务者','~分守道/分守道员|分巡道/分巡道员|苏松太道/苏松太道员#道员俗称道台','府/知府|直隶州/知州|直隶厅（例）/同知','','县/知县|散州/知州|散厅（例）/通判',['跨省军政协调常态化，总督辖区趋稳','督抚制度定型，巡抚主一省政务','分守分巡逐渐专职化，设道员','增设直隶厅，直接隶省','雍正以来调整州县隶属，领县属州渐退出常制','州厅分等，散州、散厅与县相近']]
 ];
+const parallel={1:'辽·京道/无统一行政长官|金·总管府路/都总管',3:'辽·刺史州/刺史|金·刺史州/刺史',5:'辽·县/县令|金·县/县令'};
 const $=id=>document.getElementById(id);
 function make(p,tag,cls,t){const el=document.createElement(tag);el.className=cls;if(t)el.textContent=t;p.append(el);return el}
-const columns=['high','mid','low'],nav=document.querySelector('nav');
-rows.forEach(([age,period,...cells],i)=>{
- const different=cells[3];
- if(i===13)return;
+const cols=['major','high','between','mid','sub','low'],nav=document.querySelector('nav');
+function pairs(card,s){
+ for(const group of s.split('|')){
+ const [a,b]=group.split('/');
+ const p=make(card,'div','pair');make(p,'b','',a);make(p,'span','',b);
+ }
+}
+rows.forEach(([age,period,...data],i)=>{
  if(i){
- const links=make($('rows'),'div','grid');
- make(links,'div','year');
- columns.forEach((c,j)=>{
- const arrow=make(links,'div','arrow '+c);
- if(different[j])make(arrow,'span','why',different[j]);
+ const links=make($('rows'),'div','grid');make(links,'div','year');
+ cols.forEach((c,j)=>{
+ const prev=rows[i-1][j+2],now=data[j];
+ if(!prev&&!now){make(links,'div','');return}
+ const arrow=make(links,'div','arrow '+c+(!prev?' arrival':!now?' end':''));
+ if(data[6][j])make(arrow,'span','why',data[6][j]);
  });
  }
  const row=make($('rows'),'div','grid stage');
  const side=make(row,'div','era');make(side,'b','',age);make(side,'span','',period);
- columns.forEach((c,j)=>{
- const [pairs,note]=cells[j].split('#'),none=pairs==='未设';
- const card=make(row,'div','card '+c+(none?' empty':pairs.startsWith('~')?' watch':''));
- if(none)make(card,'strong','',pairs);
- else for(const part of pairs.replace(/^~/,'').split('|')){
- const line=make(card,'div','pair'),[area,official]=part.split('/');
- make(line,'b','',area);make(line,'span','',official);
- }
+ cols.forEach((c,j)=>{
+ if(!data[j]){make(row,'div','gap');return}
+ const [raw,note]=data[j].split('#'),empty=raw==='未设';
+ const card=make(row,'div','card '+c+(empty?' empty':raw[0]==='~'?' watch':raw[0]==='*'?' military':''));
+ if(age==='宋辽金'&&parallel[j])make(card,'strong','period','宋');
+ if(empty)make(card,'strong','',raw);else pairs(card,raw.replace(/^[*~]/,''));
  if(note)make(card,'div','note',note);
- if(i===12){
- card.style.justifyContent='start';
- card.prepend(Object.assign(document.createElement('strong'),{className:'period',textContent:'宋'}));
- make(card,'strong','period','辽 · 金');
- for(const part of rows[13][j+2].split('|')){
- const l=make(card,'div','pair'),[area,job]=part.split('/');
- make(l,'b','',area);make(l,'span','',job);
- }
- }
+ if(age==='宋辽金'&&parallel[j]){make(card,'strong','period','辽 · 金');pairs(card,parallel[j]);}
  });
  const group={0:'秦汉',5:'魏晋南北朝',6:'隋唐',12:'五代宋辽金',14:'元明清'}[i];
- if(group)make(nav,'button','',group).onclick=()=>{const w=document.querySelector('.wrap');w.scrollTop+=row.getBoundingClientRect().top-w.getBoundingClientRect().top-document.querySelector('aside').offsetHeight-6};
+ if(group)make(nav,'button','',group).onclick=e=>{
+ const w=document.querySelector('.wrap');w.scrollTop+=row.getBoundingClientRect().top-w.getBoundingClientRect().top-document.querySelector('aside').offsetHeight-5;
+ nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target))
+ };
 });
 for(const n of [-1,1])make(nav,'button','',n<0?'字−':'字＋').onclick=()=>{const el=$('rows');el.style.fontSize=Math.max(16,Math.min(23,parseInt(getComputedStyle(el).fontSize)+n))+'px'};
-for(const ref of ['漢書/卷019','晉書/卷024','隋書/卷28','新唐書/卷049下','宋史/卷167','遼史/卷48','金史/卷57','元史/卷091','明史/卷75','清史稿/卷116']){
+for(const ref of ['漢書/卷019','晉書/卷024','隋書/卷28','新唐書/卷049下','宋史/卷167','遼史/卷48','金史/卷57','元史/卷091','明史/卷41','明史/卷73','明史/卷75','隋書/卷01','宋史紀事本末/卷68','清史稿/卷116']){
  const a=make($('refs'),'a','',ref.replace('/',' '));a.href='https://zh.wikisource.org/wiki/'+ref;a.target='_blank';$('refs').append('　')
 }
 </script></html>
