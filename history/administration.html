@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>秦至清 · 地方行政区划与长官演变</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193938;--paper:#fcfbf6;--rail:14%;--gap:clamp(8px,2vw,25px)}
+body{margin:0 auto;max-width:1150px;padding:0 2.2%;color:var(--ink);background:var(--paper);font:17px/1.5 'Times New Roman',SimSun,serif}
+header{padding:22px 0 12px}h1{font-size:clamp(22px,3.1vw,34px);letter-spacing:.04em;margin:5px 0 8px}
+small,button,nav,aside,footer,summary,.note,.why,.era span{font:14px/1.5 'Microsoft YaHei',sans-serif}
+small{color:#905525;letter-spacing:.16em}
+p{margin:6px 0}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+a{color:#21625e;text-underline-offset:3px}nav a,button{color:#235250;border:1px solid #c4cfca;background:transparent;padding:4px 9px;text-decoration:none;border-radius:4px;cursor:pointer}
+button:nth-last-child(2){margin-left:auto}button:hover,nav a:hover{background:#e5efec}
+.wrap{overflow:auto;max-height:calc(100dvh - 175px);min-height:210px;border-block:2px solid #254842}
+.grid{display:grid;grid-template-columns:var(--rail) repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+#chart{min-width:680px;padding:0 1px 14px}
+aside{position:sticky;top:0;background:var(--paper);z-index:3;padding:8px 0 12px;text-align:center}
+aside b{color:#fff;background:var(--dark);border-radius:5px;padding:7px 0;letter-spacing:.1em;font-size:17px}
+aside b:first-child{color:#5a625e;background:none;text-align:left;padding-left:7px}
+.high{--dark:#215b55;--line:#6e9d93;--bg:#eaf3ef}
+.mid{--dark:#36597a;--line:#8da9bf;--bg:#eef3fa}
+.low{--dark:#89552a;--line:#c7a27e;--bg:#fcf1e0}
+.era{display:flex;flex-direction:column;justify-content:center;padding:0 0 0 7px;border-left:3px solid #d0b589}
+.era b{font-size:1.05em}.era span{color:#646963;font-size:13px}
+.card{background:var(--bg);border:1px solid var(--line);color:var(--dark);border-radius:6px;display:flex;flex-direction:column;justify-content:center;padding:8px 6%;min-height:64px}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;gap:6px;padding:4px 0;line-height:1.35}
+.pair+.pair{border-top:1px dotted var(--line)}
+.pair span{color:#202e34}
+.note{font-size:13px;text-align:center;color:#475852;margin-top:4px}
+.empty{border-style:dashed;color:#69726c;background:#f3f3ee;border-color:#b5bdb5;text-align:center}
+.empty strong{font-weight:normal}.watch{border-style:dashed}
+.arrow{display:flex;justify-content:center;align-items:center;position:relative;padding:17px 0 20px;min-height:35px;color:var(--dark)}
+.arrow:before{content:'';position:absolute;top:0;bottom:6px;width:2px;background:var(--line)}
+.arrow:after{content:'';position:absolute;bottom:0;border-top:8px solid var(--dark);border-inline:5px solid transparent}
+.why{position:relative;background:var(--paper);text-align:center;max-width:98%;text-wrap:balance;padding:2px 6px}
+.year{align-self:center;text-align:right;font-size:14px;color:#886439}
+footer{padding:15px 0 30px}summary{cursor:pointer;font-weight:bold}details{margin:10px 0}
+@media(max-width:740px){body{padding:0 8px}nav a,button{padding:4px 6px}.wrap{max-height:calc(100dvh - 210px)}}
+@media print{.wrap{max-height:none;overflow:visible}nav{display:none}aside{position:static}.grid{break-inside:avoid}body{print-color-adjust:exact}}
+.period{font-size:14px;text-align:center;letter-spacing:.15em;background:#ffffffa0}.period:not(:first-child){margin-top:auto}.card .note{padding-bottom:3px}
+</style>
+<header><small>制度史　/　秦至清</small><h1>地方行政区划与长官演变</h1>
+<p>纵读同一层级的变迁，横看同一时期的官制。框内左为区划，右为对应长官。箭头中间说明变化缘由，空箭头表示所列制度大体沿用。</p>
+<nav></nav></header>
+<div class="wrap" tabindex="0" aria-label="历代行政区划纵向对照图"><div id="chart">
+<aside class="grid"><b>时代</b><b class="high">省级</b><b class="mid">市级</b><b class="low">县级</b></aside>
+<div id="rows"></div></div></div>
+<footer><p>三级按功能类比。市级指统县层，秦郡、隋州都曾直接隶属中央。虚框表示未设或以监察为主。官名按各期常制选列，省略京畿及边疆特例。</p>
+<details open><summary>几个容易混淆的地方</summary>
+<p>州的位置会变。隋初撤掉州、郡、县中的郡，州直接管县，所以原来在省级栏的州移到了市级栏。唐代的道和宋代的路也不能直接等同于现代省政府。</p>
+<p>宋、辽、金同时期分列在同一行，分别选取典型制度。辽仅列南面官所辖地区，金列总管府路。三者之间没有先后继承关系。</p>
+<p>元代的路可领府、州、县，府州也可能直隶行省。中栏压缩展示多个层次。明清的道多为省府之间的分巡、分守层次。清代总督可跨省，未作一省一长官处理。</p>
+</details>
+<details><summary>史料与延伸阅读</summary><p id="refs"></p></details></footer>
+<script>
+// 记录依次为朝代、时点、三栏内容、上方三段箭头的文字。每对职名以 / 分隔。
+const absent='未设#郡或州直接隶属中央';
+const qin='大县/县令|小县/县长#秦汉一般以万户为界';
+const han='郡/太守|王国/相';
+const county='县/县令';
+const rows=[
+['秦','前221年',absent,'郡/郡守',qin],
+['西汉','汉初',absent,'郡/郡守|王国/丞相#王国初期另设内史治民',qin,['','分封诸侯王，郡国并行','']],
+['西汉','武帝以后','~州部/刺史#奉诏巡察郡国','郡/太守|王国/相#绥和元年起，王国相直接治民',qin,['前106年，增设刺史分区监察','景帝改官名，削弱王国自治','']],
+['东汉','前中期','~州/刺史#以监察为主',han,qin,['光武帝恢复刺史制，仍以监察为主','','']],
+['东汉末','188年起','州（置牧）/州牧|州（置刺史）/刺史',han,qin,['为加强地方平乱能力，部分州改置州牧，掌军政','','']],
+['魏晋南北朝','常见制度','州/刺史#部分兼都督，掌军务','郡/太守','大县/县令|小县/县长#各朝分等标准有别',['州成为常设地方行政层','','']],
+['隋文帝','583年',absent,'州/刺史',county,['州郡过多，开皇三年废郡，州下移','去掉中间一层，州刺史直接统县','隋按县等定品秩，通称县令']],
+['隋炀帝','607年',absent,'郡/太守',county,['','大业改制，改州为郡，恢复太守官名','']],
+['唐前期','627年起','~道/无常设长官#初分十道，按需遣使','州/刺史',county,['按山川形势划十道，便利分区巡察','唐初改郡为州，太守改称刺史','']],
+['唐玄宗','733年起','~道/采访使#十五道，重在监察','州/刺史|京府/府尹',county,['加强常态监察，分十五道置采访使','京畿地位特殊，开元初增置京府','']],
+['唐代','742—758年','~道/采访使#采访制度后期有调整','郡/太守|京府/府尹',county,['','天宝元年复古，州改郡、刺史改太守','']],
+['唐中后期','安史之乱后','道（民政）/观察使|方镇（军政）/节度使#节度使常兼观察使','州/刺史|府/府尹',county,['战时军权集中，观察使逐渐兼理地方政务','758年恢复州和刺史，府制保留','']],
+['五代','中原政权','方镇/节度使#地方军镇势力延续','州/刺史|府/府尹',county,['沿袭唐末藩镇格局，节镇掌军政','','']],
+['宋辽金','同期对照','路（财赋）/转运使|路（司法）/提点刑狱公事|路（军政）/安抚使|路（常平）/提举常平公事#各司分掌，辖区未必重合','府/知府|州/知州|军/知军|监/知监','县/知县|县/县令#依任官身份区分，非两职并设',['收藩镇权，分设诸司互相制衡','中央派官主持州府，部分军、监也统县','朝廷遣官知县事，县令名目并存']],
+['辽、金','与宋并立','辽·京道/无统一行政长官|金·总管府路/都总管','辽·刺史州/刺史|金·刺史州/刺史','辽·县/县令|金·县/县令',['同期对照 · 辽分五京，金按路分区','同期对照 · 沿用部分唐制','同期对照 · 县令治县']],
+['元','多级复合制','行中书省/平章政事#长官之一，另有丞相、左右丞等','路/总管|散府/知府|州/知州#另设达鲁花赤，府州有时隶路','县/县尹|县（监临）/达鲁花赤',['疆域扩大，中书省派出机关逐步常设','元设行省统辖诸路，府州隶属不一','县设达鲁花赤与县尹共同治事']],
+['明前期','1376年起','布政使司/布政使#民政、财政归布政使，另设按察司、都司','府/知府|直隶州/知州','县/知县|属州/知州',['防止地方权力过重，改行省为三司分治','废路改府，直隶州与府并列','撤达鲁花赤，县尹改称知县']],
+['明中后期','巡抚渐常设','巡抚辖区/巡抚|布政使司/布政使#巡抚辖区与省界不尽相同','府/知府|直隶州/知州','县/知县|属州/知州',['为协调三司、应对军务，巡抚由临时差遣走向常驻','','']],
+['清','内地常制','省/巡抚|省（民财）/布政使#部分省由总督兼管巡抚事务','府/知府|直隶州/知州|直隶厅（例）/同知','县/知县|散州/知州|散厅（例）/通判',['督抚制度定型，巡抚主持一省政务','增设直隶厅，直接隶省，地位近府','厅按隶属分级，同知、通判均可任厅官']]
+];
+const $=id=>document.getElementById(id);
+function make(p,tag,cls,t){const el=document.createElement(tag);el.className=cls;if(t)el.textContent=t;p.append(el);return el}
+const columns=['high','mid','low'],nav=document.querySelector('nav');
+rows.forEach(([age,period,...cells],i)=>{
+ const different=cells[3];
+ if(i===13)return;
+ if(i){
+ const links=make($('rows'),'div','grid');
+ make(links,'div','year');
+ columns.forEach((c,j)=>{
+ const arrow=make(links,'div','arrow '+c);
+ if(different[j])make(arrow,'span','why',different[j]);
+ });
+ }
+ const row=make($('rows'),'div','grid stage');
+ const side=make(row,'div','era');make(side,'b','',age);make(side,'span','',period);
+ columns.forEach((c,j)=>{
+ const [pairs,note]=cells[j].split('#'),none=pairs==='未设';
+ const card=make(row,'div','card '+c+(none?' empty':pairs.startsWith('~')?' watch':''));
+ if(none)make(card,'strong','',pairs);
+ else for(const part of pairs.replace(/^~/,'').split('|')){
+ const line=make(card,'div','pair'),[area,official]=part.split('/');
+ make(line,'b','',area);make(line,'span','',official);
+ }
+ if(note)make(card,'div','note',note);
+ if(i===12){
+ card.style.justifyContent='start';
+ card.prepend(Object.assign(document.createElement('strong'),{className:'period',textContent:'宋'}));
+ make(card,'strong','period','辽 · 金');
+ for(const part of rows[13][j+2].split('|')){
+ const l=make(card,'div','pair'),[area,job]=part.split('/');
+ make(l,'b','',area);make(l,'span','',job);
+ }
+ }
+ });
+ const group={0:'秦汉',5:'魏晋南北朝',6:'隋唐',12:'五代宋辽金',14:'元明清'}[i];
+ if(group)make(nav,'button','',group).onclick=()=>{const w=document.querySelector('.wrap');w.scrollTop+=row.getBoundingClientRect().top-w.getBoundingClientRect().top-document.querySelector('aside').offsetHeight-6};
+});
+for(const n of [-1,1])make(nav,'button','',n<0?'字−':'字＋').onclick=()=>{const el=$('rows');el.style.fontSize=Math.max(16,Math.min(23,parseInt(getComputedStyle(el).fontSize)+n))+'px'};
+for(const ref of ['漢書/卷019','晉書/卷024','隋書/卷28','新唐書/卷049下','宋史/卷167','遼史/卷48','金史/卷57','元史/卷091','明史/卷75','清史稿/卷116']){
+ const a=make($('refs'),'a','',ref.replace('/',' '));a.href='https://zh.wikisource.org/wiki/'+ref;a.target='_blank';$('refs').append('　')
+}
+</script></html>
